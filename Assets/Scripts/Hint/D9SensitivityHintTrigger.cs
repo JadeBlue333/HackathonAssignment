@@ -38,31 +38,12 @@ public class D9SensitivityHintTrigger : MonoBehaviour
     // Start
     // =========================================================
 
-    private void Start()
+    private IEnumerator Start()
     {
-        if (PlayerStatus.Instance == null)
-        {
-            return;
-        }
+        yield return new WaitUntil(() => PlayerStatus.Instance != null);
+        if (PlayerStatus.Instance.currentDay != 9)
+            yield break;
 
-        // D-9에서만 표시
-        if (PlayerStatus.Instance.currentDay != 9 || PlayerStatus.Instance.NeedsFirstShiftTraining)
-        {
-            return;
-        }
-
-        StartCoroutine(
-            ShowHintAfterDelay()
-        );
-    }
-
-
-    // =========================================================
-    // Show Hint
-    // =========================================================
-
-    private IEnumerator ShowHintAfterDelay()
-    {
         if (showDelay > 0f)
         {
             yield return new WaitForSecondsRealtime(

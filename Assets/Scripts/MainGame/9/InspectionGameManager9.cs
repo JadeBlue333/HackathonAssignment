@@ -653,17 +653,17 @@ public class InspectionGameManager9 : MonoBehaviour
             {
                 case 0:
                     currentAnswer = boxMatchManager.CreatePracticeBox("tape_close_2");
-                    PracticeHint("검은 띠가 파란 봉인 위를 지나갑니다. 봉인이 온전한 이 상자는 [미개봉]입니다.",
-                        "The black strip crosses over the blue seal. The seal is intact. Choose Unopened.");
+                    PracticeHint("드래그로 돌려 보세요. 검은 띠가 파란 봉인 위에 있고 봉인이 온전하면 [1] 미개봉입니다.",
+                        "Drag to rotate. The black strip crosses over the intact blue seal. Press [1] for Unopened.");
                     break;
                 case 1:
                     currentAnswer = boxMatchManager.CreatePracticeBox("tape_open_6");
-                    PracticeHint("상자를 돌려 대각선 검은 띠를 따라가 보세요. 파란 봉인이 그 위를 덮으면 [개봉]입니다.",
-                        "Follow the diagonal black strip. Where the blue seal covers it, choose Opened.");
+                    PracticeHint("대각선 검은 띠를 따라가 보세요. 파란 봉인이 그 위를 덮으면 [2] 개봉입니다.",
+                        "Follow the diagonal black strip. If the blue seal covers it, press [2] to open.");
                     break;
                 default:
                     currentAnswer = boxMatchManager.CreatePracticeBox("tape_open_4");
-                    PracticeHint("이번 반품은 직접 검수해 보세요.", "Inspect this return on your own.");
+                    PracticeHint("이번에는 직접 검수해 보세요. 기준이 헷갈리면 [SPACE]로 매뉴얼을 여세요.", "Inspect this return on your own. Press [SPACE] to check the manual.");
                     break;
             }
         }

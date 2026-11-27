@@ -6,6 +6,8 @@ using TMPro;
 
 public class InspectionGameManager : MonoBehaviour
 {
+    private DailyInspectionLesson lesson;
+
     [Header("Manager")]
     [SerializeField] private BoxMatchManager boxMatchManager;
     [SerializeField] private MotorMatchManager motorMatchManager;
@@ -372,6 +374,15 @@ public class InspectionGameManager : MonoBehaviour
         Debug.Log(
             "[InspectionGameManager] 첫 박스 생성"
         );
+
+        var player = PlayerStatus.Instance;
+        if (player != null && player.successNumber == 0 && player.mistakeNumber == 0 &&
+            DailyInspectionLesson.IsScheduled(player.currentDay))
+        {
+            lesson = FindFirstObjectByType<DailyInspectionLesson>(FindObjectsInactive.Include);
+            if (lesson != null)
+                lesson.Prepare(player.currentDay);
+        }
 
         GenerateQuestion();
     }
@@ -938,6 +949,8 @@ public class InspectionGameManager : MonoBehaviour
 
     private void GenerateQuestion()
     {
+        boxButtons.SetActive(false);
+        motorButtons.SetActive(false);
         openedWrongBox =
             false;
 
@@ -949,8 +962,15 @@ public class InspectionGameManager : MonoBehaviour
         // 박스 생성
         // =====================================================
 
-        currentAnswer =
-            boxMatchManager.CreateNextMatch();
+        if (lesson == null)
+            currentAnswer = boxMatchManager.CreateNextMatch();
+        else
+        {
+            bool sealedBox = lesson.Subject == DailyInspectionLesson.Topic.SealedBox;
+            currentAnswer = boxMatchManager.CreatePracticeBox(sealedBox ? "tape_close_2" : "tape_open_6");
+            if (sealedBox)
+                lesson.ShowClue();
+        }
 
 
         // =====================================================
@@ -1023,6 +1043,14 @@ public class InspectionGameManager : MonoBehaviour
 
     public void SelectUnopened()
     {
+        if (!boxButtons.activeInHierarchy)
+            return;
+        if (lesson != null && lesson.Subject != DailyInspectionLesson.Topic.SealedBox)
+        {
+            lesson.RemindToOpen();
+            return;
+        }
+
         CheckAnswer(
             InspectionResult.Unopened
         );
@@ -1039,6 +1067,15 @@ public class InspectionGameManager : MonoBehaviour
 
     public void SelectOpened()
     {
+        if (!boxButtons.activeInHierarchy)
+            return;
+        if (lesson != null && lesson.Subject == DailyInspectionLesson.Topic.SealedBox)
+        {
+            if (lesson.OfferRetry())
+                return;
+            EndLesson();
+        }
+
         PlaySfx(
             openBoxSfx,
             openBoxVolume
@@ -1095,9 +1132,7 @@ public class InspectionGameManager : MonoBehaviour
         // 모두 MotorMatchManager로 전달
         // =====================================================
 
-        currentAnswer =
-            motorMatchManager
-                .CreateNextMatchByCondition(
+        currentAnswer = lesson != null ? CreateLessonMotor() : motorMatchManager.CreateNextMatchByCondition(
                     spawnFrontPropeller,
                     frontPropellerChance,
 
@@ -1173,83 +1208,45 @@ public class InspectionGameManager : MonoBehaviour
     // Motor Selection
     // =========================================================
 
-    public void SelectA()
+    private InspectionResult CreateLessonMotor()
     {
-        if (motorButtons != null)
-        {
-            motorButtons.SetActive(
-                false
-            );
-        }
-
-
-        CheckAnswer(
-            InspectionResult.A
-        );
-
-
-        motorMatchManager
-            .RemoveCurrentMotor();
+        var topic = lesson.Subject;
+        bool stained = topic == DailyInspectionLesson.Topic.SurfaceStain || topic == DailyInspectionLesson.Topic.CombinedDefects;
+        bool differentColors = topic == DailyInspectionLesson.Topic.ColorException || topic == DailyInspectionLesson.Topic.CombinedDefects;
+        lesson.ShowClue();
+        return motorMatchManager.CreateNextMatchByCondition(
+            spawnFront: true, frontChance: 100f, spawnBack: true, backChance: 100f,
+            useMotorTextureCondition: true, motor0Chance: stained ? 0f : 100f,
+            useSameNumberCondition: true, sameNumberChance: topic == DailyInspectionLesson.Topic.BladeCount ? 0f : 100f,
+            useSameColorCondition: true, sameColorChance: differentColors ? 0f : 100f,
+            allowTripleDefectMotor: false, requireFrontPropeller: requireFrontPropeller,
+            requireBackPropeller: requireBackPropeller, gradeMotorStain: gradeMotorStain,
+            gradePropellerNumber: gradePropellerNumber, gradePropellerColor: gradePropellerColor);
     }
 
+    public void SelectA() => SelectMotor(InspectionResult.A);
+    public void SelectB() => SelectMotor(InspectionResult.B);
+    public void SelectC() => SelectMotor(InspectionResult.C);
+    public void SelectDiscard() => SelectMotor(InspectionResult.Discard);
 
-    public void SelectB()
+    private void SelectMotor(InspectionResult answer)
     {
-        if (motorButtons != null)
-        {
-            motorButtons.SetActive(
-                false
-            );
-        }
+        if (!motorButtons.activeInHierarchy)
+            return;
+        if (lesson != null && answer != currentAnswer && lesson.OfferRetry())
+            return;
 
-
-        CheckAnswer(
-            InspectionResult.B
-        );
-
-
-        motorMatchManager
-            .RemoveCurrentMotor();
+        motorButtons.SetActive(false);
+        CheckAnswer(answer);
+        motorMatchManager.RemoveCurrentMotor();
     }
 
-
-    public void SelectC()
+    private void EndLesson()
     {
-        if (motorButtons != null)
-        {
-            motorButtons.SetActive(
-                false
-            );
-        }
-
-
-        CheckAnswer(
-            InspectionResult.C
-        );
-
-
-        motorMatchManager
-            .RemoveCurrentMotor();
-    }
-
-
-    public void SelectDiscard()
-    {
-        if (motorButtons != null)
-        {
-            motorButtons.SetActive(
-                false
-            );
-        }
-
-
-        CheckAnswer(
-            InspectionResult.Discard
-        );
-
-
-        motorMatchManager
-            .RemoveCurrentMotor();
+        if (lesson == null)
+            return;
+        lesson.gameObject.SetActive(false);
+        lesson = null;
     }
 
 
@@ -1272,6 +1269,7 @@ public class InspectionGameManager : MonoBehaviour
         }
 
 
+        EndLesson();
         bool correct;
 
 

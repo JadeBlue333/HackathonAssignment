@@ -1165,7 +1165,7 @@ public class RandomMotor : MonoBehaviour
             );
 
 
-        return
+        return chance >= 100f ||
             Random.Range(
                 0f,
                 100f
