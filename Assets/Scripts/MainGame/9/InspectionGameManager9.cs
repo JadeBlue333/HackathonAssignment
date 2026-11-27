@@ -811,8 +811,8 @@ public class InspectionGameManager9 : MonoBehaviour
             bool matching = PlayerStatus.Instance.PracticeSamplesCompleted == 1;
             currentAnswer = motorMatchManager.CreatePracticeMotor(matching);
             if (matching)
-                PracticeHint("모터를 뒤집어 보세요. 앞뒤 색이 같으면 A, 다르면 B예요.\n등급의 번호 키를 누르거나 등급 버튼을 클릭하세요.",
-                    "Turn the motor over. Matching colors mean A, different colors mean B.\nPress the grade’s number key or click its button.");
+                PracticeHint("모터를 뒤집어 보세요. 앞뒤 색이 다르면 불량 1개예요.\n불량 0개 A · 1개 B · 2개 이상 C. 번호 키나 등급 버튼으로 선택하세요.",
+                    "Flip the motor. Mismatched colors count as one defect.\n0 defects = A, 1 = B, 2+ = C. Press a number key or click a grade.");
             else
                 PracticeHint("앞뒤 프로펠러를 비교해 등급을 골라 보세요.\n등급의 번호 키를 누르거나 등급 버튼을 클릭하세요.",
                     "Compare the front and rear propellers.\nPress the grade’s number key or click its button.");

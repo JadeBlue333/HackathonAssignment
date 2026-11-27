@@ -35,6 +35,8 @@ public class RotateOnHover : MonoBehaviour,
 
     private void Awake()
     {
+        AlignGearWithButton();
+
         if (hoverAudioSource != null)
         {
             hoverAudioSource.playOnAwake = false;
@@ -48,6 +50,36 @@ public class RotateOnHover : MonoBehaviour,
         }
     }
 
+
+    private void AlignGearWithButton()
+    {
+        if (rotationTarget == null || rotationTarget.IsChildOf(transform))
+            return;
+
+        var iconCanvas = rotationTarget.GetComponentInParent<Canvas>();
+        var buttonCanvas = GetComponentInParent<Canvas>();
+        if (iconCanvas == null || buttonCanvas == null ||
+            iconCanvas.rootCanvas.renderMode != RenderMode.WorldSpace ||
+            buttonCanvas.rootCanvas.renderMode == RenderMode.WorldSpace)
+            return;
+
+        // The gear and its pointer target must follow the same canvas on resize.
+        var button = (RectTransform)transform;
+        button.anchorMin = button.anchorMax = new Vector2(0.062f, 0.933f);
+        button.pivot = new Vector2(0.5f, 0.5f);
+        button.anchoredPosition = Vector2.zero;
+        button.localScale = Vector3.one;
+        button.localRotation = Quaternion.identity;
+        button.sizeDelta = new Vector2(52f, 52f);
+
+        rotationTarget.SetParent(button, false);
+        rotationTarget.anchorMin = rotationTarget.anchorMax = button.pivot;
+        rotationTarget.pivot = button.pivot;
+        rotationTarget.anchoredPosition3D = Vector3.zero;
+        rotationTarget.localScale = Vector3.one;
+        rotationTarget.localRotation = Quaternion.identity;
+        rotationTarget.sizeDelta = new Vector2(38f, 38f);
+    }
 
     private void Update()
     {
