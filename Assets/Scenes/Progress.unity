@@ -2829,9 +2829,10 @@ GameObject:
   m_Component:
   - component: {fileID: 305069186}
   - component: {fileID: 305069187}
+  - component: {fileID: 1155368136}
   m_Layer: 5
   m_Name: GameObject_kr
-  m_TagString: Untagged
+  m_TagString: kor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -10858,7 +10859,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1155368137}
-  - component: {fileID: 1155368136}
   m_Layer: 0
   m_Name: SystemUpdate
   m_TagString: Untagged
@@ -10872,13 +10872,14 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1155368135}
+  m_GameObject: {fileID: 305069185}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8ff34f891dd3641e39e60e18528a42ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SystemWindowBootEffect
   windowCanvasGroup: {fileID: 305069187}
+  startPrompt: {fileID: 2087090131}
   startDelay: 2
   audioSource: {fileID: 1527392959}
   bootSound: {fileID: 8300000, guid: 7c2df0dedd5254755bfee0d230b6e7e4, type: 3}
@@ -14497,7 +14498,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1654093975}
-  - component: {fileID: 1654093976}
   m_Layer: 0
   m_Name: SystemUpdate
   m_TagString: Untagged
@@ -14527,13 +14527,14 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1654093974}
+  m_GameObject: {fileID: 1818980752}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8ff34f891dd3641e39e60e18528a42ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SystemWindowBootEffect
   windowCanvasGroup: {fileID: 1818980754}
+  startPrompt: {fileID: 2087090132}
   startDelay: 2
   audioSource: {fileID: 1527392959}
   bootSound: {fileID: 8300000, guid: 7c2df0dedd5254755bfee0d230b6e7e4, type: 3}
@@ -14550,6 +14551,7 @@ GameObject:
   - component: {fileID: 1674000713}
   - component: {fileID: 1674000712}
   - component: {fileID: 2087090125}
+  - component: {fileID: 2087090132}
   m_Layer: 5
   m_Name: Time Text
   m_TagString: Untagged
@@ -14577,7 +14579,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<color=#66D9EF>Start first shift   [Space]</color>"
+  m_text: "<color=#66D9EF>Start first shift   [SPACE]</color>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0faecffc0b18f0445901be6ade99f108, type: 2}
   m_sharedMaterial: {fileID: 5683225789139700101, guid: 0faecffc0b18f0445901be6ade99f108, type: 2}
@@ -16057,6 +16059,7 @@ GameObject:
   - component: {fileID: 1789435996}
   - component: {fileID: 1789435995}
   - component: {fileID: 2087090105}
+  - component: {fileID: 2087090131}
   m_Layer: 5
   m_Name: Time Text
   m_TagString: Untagged
@@ -16103,7 +16106,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<color=#66D9EF>\uccab \uadfc\ubb34 \uc2dc\uc791   [\uc2a4\ud398\uc774\uc2a4\ubc14]</color>"
+  m_text: "<color=#66D9EF>\uccab \uadfc\ubb34 \uc2dc\uc791   [SPACE]</color>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0faecffc0b18f0445901be6ade99f108, type: 2}
   m_sharedMaterial: {fileID: 5683225789139700101, guid: 0faecffc0b18f0445901be6ade99f108, type: 2}
@@ -16193,9 +16196,10 @@ GameObject:
   m_Component:
   - component: {fileID: 1818980753}
   - component: {fileID: 1818980754}
+  - component: {fileID: 1654093976}
   m_Layer: 5
   m_Name: GameObject_eng
-  m_TagString: Untagged
+  m_TagString: eng
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -19021,6 +19025,18 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!225 &2087090131
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1789435993}
+  m_Enabled: 1
+  m_Alpha: 0
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!114 &2087090105
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19202,6 +19218,18 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!225 &2087090132
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1674000711}
+  m_Enabled: 1
+  m_Alpha: 0
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!114 &2087090125
 MonoBehaviour:
   m_ObjectHideFlags: 0
