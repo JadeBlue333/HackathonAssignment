@@ -22,7 +22,7 @@ public class TutorialNoticeController : MonoBehaviour
     {
         var keyboard = Keyboard.current;
         if (tutorialNoticeCanvas.activeInHierarchy && keyboard != null &&
-            (keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame))
+            keyboard.spaceKey.wasPressedThisFrame)
             BeginShift();
     }
 

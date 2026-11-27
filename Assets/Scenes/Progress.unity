@@ -14577,7 +14577,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<color=#66D9EF>Start first shift   [Enter]</color>"
+  m_text: "<color=#66D9EF>Start first shift   [Space]</color>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0faecffc0b18f0445901be6ade99f108, type: 2}
   m_sharedMaterial: {fileID: 5683225789139700101, guid: 0faecffc0b18f0445901be6ade99f108, type: 2}
@@ -16103,7 +16103,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<color=#66D9EF>\uccab \uadfc\ubb34 \uc2dc\uc791   [Enter]</color>"
+  m_text: "<color=#66D9EF>\uccab \uadfc\ubb34 \uc2dc\uc791   [\uc2a4\ud398\uc774\uc2a4\ubc14]</color>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0faecffc0b18f0445901be6ade99f108, type: 2}
   m_sharedMaterial: {fileID: 5683225789139700101, guid: 0faecffc0b18f0445901be6ade99f108, type: 2}
@@ -18949,7 +18949,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<color=#F26721>SYSTEM UPDATE v2.0.1</color>\n<size=75%>\uc2e0\uaddc \uac1c\uccb4\uc758 \ud604\uc7a5 \uad50\uc721\uc744 \uc2dc\uc791\ud569\ub2c8\ub2e4.\n\uccab \ubc18\ud488\uc758 \ubd09\uc778 \uc0c1\ud0dc\ub97c \ud655\uc778\ud558\uc2ed\uc2dc\uc624.</size>"
+  m_text: "<color=#F26721>SYSTEM UPDATE v2.0.1</color><line-height=135%>\n</line-height><size=75%>\uc2e0\uaddc \uac1c\uccb4\uc758 \ud604\uc7a5 \uad50\uc721\uc744 \uc2dc\uc791\ud569\ub2c8\ub2e4.\n\uccab \ubc18\ud488\uc758 \ubd09\uc778 \uc0c1\ud0dc\ub97c \ud655\uc778\ud558\uc2ed\uc2dc\uc624.</size>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0faecffc0b18f0445901be6ade99f108, type: 2}
   m_sharedMaterial: {fileID: 5683225789139700101, guid: 0faecffc0b18f0445901be6ade99f108, type: 2}
@@ -19130,7 +19130,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<color=#F26721>SYSTEM UPDATE v2.0.1</color>\n<size=75%>Field training authorized.\nCheck the seal on the first return.</size>"
+  m_text: "<color=#F26721>SYSTEM UPDATE v2.0.1</color><line-height=135%>\n</line-height><size=75%>Field training authorized.\nCheck the seal on the first return.</size>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0faecffc0b18f0445901be6ade99f108, type: 2}
   m_sharedMaterial: {fileID: 5683225789139700101, guid: 0faecffc0b18f0445901be6ade99f108, type: 2}
