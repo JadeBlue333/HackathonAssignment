@@ -2,6 +2,12 @@ using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+public enum GameDifficulty
+{
+    Normal = 0,
+    Easy = 1
+}
+
 public class PlayerStatus : MonoBehaviour
 {
     //게임 오버 이후 다시 시작하는 용도로 쓰임
@@ -9,6 +15,8 @@ public class PlayerStatus : MonoBehaviour
     public class ProgressSnapshot
     {
         public bool hasData = false;
+        public bool isExhibition;
+        public GameDifficulty difficulty;
 
         public string playerId;
 
@@ -120,8 +128,41 @@ public class PlayerStatus : MonoBehaviour
     // Initialize
     // =========================================================
 
+    public bool IsExhibition { get; private set; }
+    public float ShiftDurationSeconds => IsExhibition ? dayDuration / 2f : dayDuration;
+    public float GameMinutesPerSecond => IsExhibition ? 4f : 2f;
+
+    public GameDifficulty Difficulty { get; private set; }
+
+    public int SkillPrice(int regularPrice)
+    {
+        if (!IsExhibition)
+            return regularPrice;
+
+        // Exhibition upgrades cost 60%, rounded up to the next 5 C.
+        int priceInFives = Mathf.CeilToInt(regularPrice * 3 / 25f);
+        return Mathf.Min(regularPrice, priceInFives * 5);
+    }
+
+    public static int StartingCreditsFor(GameDifficulty difficulty) => difficulty == GameDifficulty.Easy ? 15 : 10;
+    public static int BaseMistakePenaltyFor(GameDifficulty difficulty) => difficulty == GameDifficulty.Easy ? -3 : -5;
+    public int InspectionMistakePenalty => humanHead ? -2 : BaseMistakePenaltyFor(Difficulty);
+
+    private static bool nextGameIsExhibition;
+    private static GameDifficulty nextDifficulty;
+
+    public static void PrepareNewGame(bool exhibition, GameDifficulty difficulty = GameDifficulty.Normal)
+    {
+        nextGameIsExhibition = exhibition;
+        nextDifficulty = difficulty;
+    }
+
     private void Initialize()
     {
+        IsExhibition = nextGameIsExhibition;
+        nextGameIsExhibition = false;
+        Difficulty = nextDifficulty;
+        nextDifficulty = GameDifficulty.Normal;
         hasStarted = true;
 
 
@@ -131,7 +172,7 @@ public class PlayerStatus : MonoBehaviour
 
         currentDay = 9;
 
-        money = 10;
+        money = StartingCreditsFor(Difficulty);
 
 
         fuel = 70;
@@ -266,6 +307,8 @@ public class PlayerStatus : MonoBehaviour
 
     public const int MaxFuel = 100;
     public const int OvernightFuelCost = 10;
+    public const int RefuelAmount = 30;
+    public int RefuelPrice => IsExhibition ? 15 : 20;
 
 
     // =========================================================
@@ -970,7 +1013,7 @@ public class PlayerStatus : MonoBehaviour
 
 
         Debug.Log(
-            $"Day Start / 실제 작업시간 {dayDuration}초 / " +
+            $"Day Start / 실제 작업시간 {ShiftDurationSeconds}초 / " +
             $"게임 종료시각 " +
             $"{GetWorkEndHour():00}:" +
             $"{GetWorkEndMinute():00}"
@@ -1179,7 +1222,7 @@ public class PlayerStatus : MonoBehaviour
 
         Debug.Log(
             $"작업시간 증가 Lv.{workTimeLevel} 구매 / " +
-            $"실제 작업시간 {dayDuration}초 / " +
+            $"실제 작업시간 {ShiftDurationSeconds}초 / " +
             $"종료시각 " +
             $"{GetWorkEndHour():00}:" +
             $"{GetWorkEndMinute():00}"
@@ -1205,6 +1248,8 @@ public class PlayerStatus : MonoBehaviour
         progressSnapshot.playerId = playerId;
 
         // Date
+        progressSnapshot.isExhibition = IsExhibition;
+        progressSnapshot.difficulty = Difficulty;
         progressSnapshot.currentDay =
             currentDay;
 
@@ -1399,6 +1444,8 @@ public class PlayerStatus : MonoBehaviour
             progressSnapshot.playerId;
 
         // Date
+        IsExhibition = progressSnapshot.isExhibition;
+        Difficulty = progressSnapshot.difficulty;
         currentDay =
             progressSnapshot.currentDay;
 

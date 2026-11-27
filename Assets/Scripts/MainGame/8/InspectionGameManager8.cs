@@ -1014,16 +1014,7 @@ public class InspectionGameManager8 : MonoBehaviour
             // 신뢰도 패널티
             // =================================================
 
-            if (PlayerStatus.Instance.humanHead)
-            {
-                trustPenalty =
-                    -2;
-            }
-            else
-            {
-                trustPenalty =
-                    -5;
-            }
+            trustPenalty = PlayerStatus.Instance.InspectionMistakePenalty;
 
 
             PlayerStatus.Instance

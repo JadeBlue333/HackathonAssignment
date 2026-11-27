@@ -84,7 +84,9 @@ public class SkillNodeUI : MonoBehaviour
 
     public string Description => description;
 
-    public int Price => price;
+    public int Price => Application.isPlaying && PlayerStatus.Instance != null
+        ? PlayerStatus.Instance.SkillPrice(price)
+        : price;
 
 
     // =========================================================
@@ -159,7 +161,7 @@ public class SkillNodeUI : MonoBehaviour
             return;
 
         priceText.text =
-            $"{price}{priceSuffix}";
+            $"{Price}{priceSuffix}";
     }
 
 
@@ -261,7 +263,7 @@ public class SkillNodeUI : MonoBehaviour
         if (PlayerStatus.Instance == null)
             return false;
 
-        return PlayerStatus.Instance.money >= price;
+        return PlayerStatus.Instance.money >= Price;
     }
 
 
@@ -311,7 +313,7 @@ public class SkillNodeUI : MonoBehaviour
                 success =
                     PlayerStatus.Instance
                         .PurchaseFuelRecovery(
-                            price
+                            Price
                         );
 
                 break;
@@ -322,7 +324,7 @@ public class SkillNodeUI : MonoBehaviour
                 success =
                     PlayerStatus.Instance
                         .PurchaseTrustRecovery(
-                            price
+                            Price
                         );
 
                 break;
@@ -333,7 +335,7 @@ public class SkillNodeUI : MonoBehaviour
                 success =
                     PlayerStatus.Instance
                         .PurchaseHighRiskHighReturn(
-                            price
+                            Price
                         );
 
                 break;
@@ -344,7 +346,7 @@ public class SkillNodeUI : MonoBehaviour
                 success =
                     PlayerStatus.Instance
                         .PurchaseWorkTime(
-                            price
+                            Price
                         );
 
                 break;

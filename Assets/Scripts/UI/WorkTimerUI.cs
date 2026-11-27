@@ -70,7 +70,7 @@ public class WorkTimerUI : MonoBehaviour
         {
             // 실제 플레이 시간
             duration =
-                PlayerStatus.Instance.dayDuration;
+                PlayerStatus.Instance.ShiftDurationSeconds;
 
 
             // 작업 연장 스킬이 적용된
@@ -105,7 +105,7 @@ public class WorkTimerUI : MonoBehaviour
 
     private void Update()
     {
-        if (!isRunning || (PlayerStatus.Instance != null && PlayerStatus.Instance.NeedsFirstShiftTraining))
+        if (!isRunning || ChatController.PausesShiftClock || (PlayerStatus.Instance != null && PlayerStatus.Instance.NeedsFirstShiftTraining))
             return;
 
 

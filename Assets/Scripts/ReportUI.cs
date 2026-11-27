@@ -22,26 +22,28 @@ public class ReportUI : MonoBehaviour
     [Header("Fuel Purchase")]
     public Toggle fuelToggle;
 
-    private const int FuelPrice = 20;
-    private const int FuelAmount = 30;
+    [SerializeField] private TMP_Text fuelPriceText;
     [SerializeField] private TMP_Text reportNotice;
+    private bool selectionLocked;
 
     private void Start()
     {
+        var player = PlayerStatus.Instance;
+        fuelPriceText.text = $"- {player.RefuelPrice}";
         fuelToggle.onValueChanged.AddListener(OnFuelToggleChanged);
         RefreshUI();
         ShowTopMistake();
-        if (PlayerStatus.Instance.currentDay == 9 && reportNotice != null)
+        if (player.currentDay == 9 && reportNotice != null)
         {
-            bool canBuy = PlayerStatus.Instance.money + PlayerStatus.Instance.earnings >= FuelPrice;
+            bool canBuy = player.money + player.earnings >= player.RefuelPrice;
             if (LanguageManager.Instance.isEnglish)
                 reportNotice.text = canBuy
-                    ? "First shift complete.\\nToggle fuel to compare tomorrow’s fuel and your balance.\\nSelect Power OFF to confirm."
-                    : "First shift complete.\\nFuel costs 20C. Check tomorrow’s fuel and your balance.\\nSelect Power OFF to confirm.";
+                    ? "First shift complete.\nToggle fuel to compare tomorrow’s fuel and your balance.\nSelect Power OFF to confirm."
+                    : $"First shift complete.\nFuel costs {player.RefuelPrice} C. Check tomorrow’s fuel and your balance.\nSelect Power OFF to confirm.";
             else
                 reportNotice.text = canBuy
-                    ? "첫 근무를 마쳤습니다.\\n연료 구매를 켜고 꺼서 내일 연료와 잔액을 비교하세요.\\n[전원 OFF]를 누르면 정산이 확정됩니다."
-                    : "첫 근무를 마쳤습니다.\\n연료 구매에는 20C가 필요합니다. 내일 연료와 잔액을 확인하세요.\\n[전원 OFF]를 누르면 정산이 확정됩니다.";
+                    ? "첫 근무를 마쳤습니다.\n연료 구매를 켜고 꺼서 내일 연료와 잔액을 비교하세요.\n[전원 OFF]를 누르면 정산이 확정됩니다."
+                    : $"첫 근무를 마쳤습니다.\n연료 구매에는 {player.RefuelPrice} C가 필요합니다. 내일 연료와 잔액을 확인하세요.\n[전원 OFF]를 누르면 정산이 확정됩니다.";
         }
     }
 
@@ -66,6 +68,18 @@ public class ReportUI : MonoBehaviour
             fuelToggle.onValueChanged.RemoveListener(OnFuelToggleChanged);
     }
 
+    public void LockFuelSelection()
+    {
+        selectionLocked = true;
+        fuelToggle.interactable = false;
+    }
+
+    public void ApplyFuelPurchase(PlayerStatus player)
+    {
+        if (fuelToggle.isOn && player.SpendMoney(player.RefuelPrice))
+            player.AddFuel(PlayerStatus.RefuelAmount);
+    }
+
     private void OnFuelToggleChanged(bool isOn)
     {
         RefreshUI();
@@ -74,18 +88,17 @@ public class ReportUI : MonoBehaviour
     private void RefreshUI()
     {
         PlayerStatus ps = PlayerStatus.Instance;
-
         int totalMoney = ps.money + ps.earnings;
-        bool canBuyFuel = totalMoney >= FuelPrice;
-        fuelToggle.interactable = canBuyFuel;
-        if (!canBuyFuel)
+        bool canBuy = totalMoney >= ps.RefuelPrice;
+        fuelToggle.interactable = canBuy && !selectionLocked;
+        if (!canBuy)
             fuelToggle.SetIsOnWithoutNotify(false);
 
         int fuel = ps.fuel;
         if (fuelToggle.isOn)
         {
-            totalMoney -= FuelPrice;
-            fuel = Mathf.Min(PlayerStatus.MaxFuel, fuel + FuelAmount);
+            totalMoney -= ps.RefuelPrice;
+            fuel = Mathf.Min(PlayerStatus.MaxFuel, fuel + PlayerStatus.RefuelAmount);
         }
         if (ps.currentDay > 0)
         {

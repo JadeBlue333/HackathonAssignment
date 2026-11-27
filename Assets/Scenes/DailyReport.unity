@@ -7807,6 +7807,7 @@ MonoBehaviour:
   topMistakeReason: {fileID: 1987600003}
   topMistakeCount: {fileID: 1987600007}
   fuelToggle: {fileID: 811379350}
+  fuelPriceText: {fileID: 1269003351}
   reportNotice: {fileID: 2043820497}
 --- !u!4 &1083252524
 Transform:
@@ -8470,6 +8471,7 @@ MonoBehaviour:
   topMistakeReason: {fileID: 1987600043}
   topMistakeCount: {fileID: 1987600047}
   fuelToggle: {fileID: 1837362583}
+  fuelPriceText: {fileID: 1769919585}
   reportNotice: {fileID: 1548150298}
 --- !u!1001 &1187107089
 PrefabInstance:

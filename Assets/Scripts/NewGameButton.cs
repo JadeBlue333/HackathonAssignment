@@ -1,73 +1,61 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 public class NewGameButton : MonoBehaviour
 {
-    [Header("Scene")]
     [SerializeField] private GoToThisScene goToThisScene;
     [SerializeField] private GoToThisScene goToThisScene2;
-
-    [Header("Reset Confirmation")]
     [SerializeField] private GameObject resetConfirmPanel;
+    [SerializeField] private NewGameModePicker modePickerPrefab;
 
-    [Header("Continue Button")]
-    [SerializeField] private Button continueButton;
+    private NewGameModePicker picker;
+    private bool exhibition;
+    private GameDifficulty difficulty;
+    private bool starting;
 
-    private bool canContinue = false;
-
-    private void Start()
-    {
-        if (PlayerStatus.Instance != null && PlayerStatus.Instance.hasStarted)
-        {
-            canContinue = true;
-        }
-        else
-        {
-            canContinue = false;
-        }
-    }
-
-    // =====================================================
-    // New Game 버튼
-    // =====================================================
+    private bool CanContinue => PlayerStatus.Instance != null && PlayerStatus.Instance.hasStarted;
 
     public void OnClickNewGame()
     {
-        if (!canContinue)
+        if (starting || picker != null || resetConfirmPanel.activeSelf)
+            return;
+
+        if (modePickerPrefab == null)
         {
-            goToThisScene.nextSceneButton();
+            SelectMode(false, GameDifficulty.Normal);
             return;
         }
 
-        // 기존 게임 데이터가 있음
-        resetConfirmPanel.SetActive(true);
+        picker = Instantiate(modePickerPrefab, resetConfirmPanel.transform.parent);
+        picker.Show(SelectMode);
     }
 
-    // =====================================================
-    // 초기화 확인 - 예
-    // =====================================================
+    private void SelectMode(bool selectedExhibition, GameDifficulty selectedDifficulty)
+    {
+        exhibition = selectedExhibition;
+        difficulty = selectedDifficulty;
+        if (CanContinue)
+            resetConfirmPanel.SetActive(true);
+        else
+            ConfirmNewGame();
+    }
 
     public void ConfirmNewGame()
     {
+        if (starting)
+            return;
+
+        starting = true;
+        PlayerStatus.PrepareNewGame(exhibition, difficulty);
         if (PlayerStatus.Instance != null)
-        {
             Destroy(PlayerStatus.Instance.gameObject);
-        }
 
         resetConfirmPanel.SetActive(false);
-
         goToThisScene.nextSceneButton();
     }
 
     public void OnClickContinue()
     {
-        if (canContinue)
-        {
+        if (CanContinue && !starting)
             goToThisScene2.nextSceneButton();
-        }
-        else
-        {
-            return;
-        }
     }
 }

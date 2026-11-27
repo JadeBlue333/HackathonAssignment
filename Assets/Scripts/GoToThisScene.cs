@@ -66,7 +66,7 @@ public class GoToThisScene : MonoBehaviour
 
         confirmingReport = true;
         reportUI = displayedReport;
-        reportUI.fuelToggle.interactable = false;
+        reportUI.LockFuelSelection();
         nextSceneButton();
     }
 
@@ -189,34 +189,12 @@ public class GoToThisScene : MonoBehaviour
 
 
             // =================================================
-            // 3. 연료 구매
-            //
-            // 연료 +30
-            // 돈 -20
-            // =================================================
+            // 3. 적용할 연료는 정산 화면에서 선택한 규격을 사용합니다.
+            // =====================================================
+            if (reportUI != null)
+                reportUI.ApplyFuelPurchase(PlayerStatus.Instance);
 
-            if (reportUI != null &&
-                reportUI.fuelToggle != null &&
-                reportUI.fuelToggle.isOn)
-            {
-                // 돈이 충분할 때만 구매
-                if (PlayerStatus.Instance.SpendMoney(20))
-                {
-                    PlayerStatus.Instance.AddFuel(30);
-
-                    Debug.Log(
-                        "연료 구매 완료 / 연료 +30"
-                    );
-                }
-                else
-                {
-                    Debug.Log(
-                        "연료 구매 실패 / 돈 부족"
-                    );
-                }
-            }
-
-            // =================================================
+            // =====================================================
             // 4. 날짜 변경
             // =================================================
             // =================================================

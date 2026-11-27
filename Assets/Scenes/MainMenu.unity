@@ -6422,6 +6422,7 @@ MonoBehaviour:
   goToThisScene: {fileID: 108330226}
   goToThisScene2: {fileID: 1475694368}
   resetConfirmPanel: {fileID: 2101354938}
+  modePickerPrefab: {fileID: 81001, guid: 52b21e61e2364169acb423bae1a956b2, type: 3}
   continueButton: {fileID: 1750624608}
 --- !u!4 &642230315
 Transform:
@@ -9744,6 +9745,7 @@ MonoBehaviour:
   goToThisScene: {fileID: 108330226}
   goToThisScene2: {fileID: 1475694368}
   resetConfirmPanel: {fileID: 2036818865}
+  modePickerPrefab: {fileID: 81001, guid: 52b21e61e2364169acb423bae1a956b2, type: 3}
   continueButton: {fileID: 117023253}
 --- !u!1001 &1071411692
 PrefabInstance:

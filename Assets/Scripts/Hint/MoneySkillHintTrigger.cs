@@ -69,7 +69,8 @@ public class MoneySkillHintTrigger : MonoBehaviour
 
 
         // 보유 금액이 기준 이상이면 최초 1회 대기 시작
-        if (PlayerStatus.Instance.money >= moneyThreshold)
+        if (!PlayerStatus.Instance.NeedsFirstShiftTraining &&
+            PlayerStatus.Instance.money >= PlayerStatus.Instance.SkillPrice(moneyThreshold))
         {
             StartCoroutine(
                 ShowHintAfterDelay()

@@ -158,6 +158,9 @@ public class InspectionGameManager9 : MonoBehaviour
     private string currentWrongReason = "";
 
     private Coroutine wrongReasonCoroutine;
+    public bool FirstPaidResultShown => PlayerStatus.Instance != null
+        && PlayerStatus.Instance.successNumber + PlayerStatus.Instance.mistakeNumber > 0
+        && wrongReasonCoroutine == null;
 
 
     // =========================================================
@@ -1102,16 +1105,7 @@ public class InspectionGameManager9 : MonoBehaviour
             // 신뢰도 패널티
             // =================================================
 
-            if (PlayerStatus.Instance.humanHead)
-            {
-                trustPenalty =
-                    -2;
-            }
-            else
-            {
-                trustPenalty =
-                    -5;
-            }
+            trustPenalty = PlayerStatus.Instance.InspectionMistakePenalty;
 
 
             PlayerStatus.Instance
@@ -1250,7 +1244,16 @@ public class InspectionGameManager9 : MonoBehaviour
         // 다음 문제
         // =====================================================
 
-        if (guidedShift && correctCount + wrongCount == 3)
+        var player = PlayerStatus.Instance;
+        int paidCount = player.successNumber + player.mistakeNumber;
+        if (player.IsExhibition && paidCount == 1 && promptTimeout != null)
+        {
+            StopCoroutine(promptTimeout);
+            promptTimeout = null;
+            SetPromptVisible(false);
+        }
+
+        if ((guidedShift || player.IsExhibition) && paidCount == 3)
         {
             TimedPrompt("첫 퇴근", "END OF SHIFT",
                 "계속 일하거나 [P]를 눌러 오늘 번 크레타와 연료를 정산하세요.",

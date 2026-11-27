@@ -18183,7 +18183,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ba306a9b2fe84856ba816fbbfa967d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SkillNodeUI
-  skillType: 4
+  skillType: 3
   level: 3
   skillName: Work Extension Module III
   description: "The extended operation system has been fully optimized.\nDaily work
