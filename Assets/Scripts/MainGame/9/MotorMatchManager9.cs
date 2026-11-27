@@ -342,6 +342,16 @@ public class MotorMatchManager9 : MonoBehaviour
 
     public InspectionResult CreateNextMatch()
     {
+        return SpawnMotor(Random.Range(0f, 100f) < sameColorChance);
+    }
+
+    public InspectionResult CreatePracticeMotor(bool sameColor)
+    {
+        return SpawnMotor(sameColor);
+    }
+
+    private InspectionResult SpawnMotor(bool sameColor)
+    {
         RemoveCurrentMotor();
 
 
@@ -440,11 +450,6 @@ public class MotorMatchManager9 : MonoBehaviour
         int backIndex;
 
 
-        bool sameColor =
-            Random.Range(
-                0f,
-                100f
-            ) < sameColorChance;
 
 
         // =====================================================

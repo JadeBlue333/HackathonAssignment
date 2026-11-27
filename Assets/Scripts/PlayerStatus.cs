@@ -30,6 +30,7 @@ public class PlayerStatus : MonoBehaviour
         public int successNumber;
         public int comboNumber;
         public int mistakeNumber;
+        public int[] mistakeCriteriaCounts;
 
         // Human Parts
         public bool humanBody;
@@ -49,6 +50,7 @@ public class PlayerStatus : MonoBehaviour
 
         // Tutorial / Notice
         public bool tutorialCompleted;
+        public int practiceSamplesCompleted;
         public bool fuelLowHintShown;
         public bool moneySkillHintShown;
         public bool humanPartHintShown;
@@ -145,7 +147,7 @@ public class PlayerStatus : MonoBehaviour
 
         comboNumber = 0;
 
-        mistakeNumber = 0;
+        ResetDailyMistakes();
 
 
         // =====================================================
@@ -181,6 +183,7 @@ public class PlayerStatus : MonoBehaviour
         // =====================================================
 
         tutorialCompleted = false;
+        PracticeSamplesCompleted = 0;
 
         fuelLowHintShown = false;
 
@@ -260,6 +263,7 @@ public class PlayerStatus : MonoBehaviour
     public int fuel;
 
     public const int MaxFuel = 100;
+    public const int OvernightFuelCost = 10;
 
 
     // =========================================================
@@ -399,6 +403,19 @@ public class PlayerStatus : MonoBehaviour
     public int comboNumber = 0;
 
     public int mistakeNumber = 0;
+    public DailyInspectionMistakes DailyMistakes { get; } = new DailyInspectionMistakes();
+
+    public void RecordInspectionMistake(System.Collections.Generic.HashSet<InspectionCriterion> criteria)
+    {
+        mistakeNumber++;
+        DailyMistakes.Record(criteria);
+    }
+
+    public void ResetDailyMistakes()
+    {
+        mistakeNumber = 0;
+        DailyMistakes.Clear();
+    }
 
 
     // =========================================================
@@ -409,6 +426,18 @@ public class PlayerStatus : MonoBehaviour
 
     [Tooltip("튜토리얼 완료 여부")]
     public bool tutorialCompleted = false;
+    public int PracticeSamplesCompleted { get; private set; }
+    public bool NeedsFirstShiftTraining => currentDay == 9 && !tutorialCompleted;
+
+    public void PassPracticeSample()
+    {
+        if (!NeedsFirstShiftTraining)
+            return;
+
+        PracticeSamplesCompleted++;
+        if (PracticeSamplesCompleted == 3)
+            CompleteTutorial();
+    }
 
     [Tooltip("연료 부족 힌트를 이미 표시했는지 여부")]
     public bool fuelLowHintShown = false;
@@ -965,16 +994,14 @@ public class PlayerStatus : MonoBehaviour
         // 기본 연료 10 소모
         // =====================================================
 
-        ReduceFuel(
-            10
-        );
+        ReduceFuel(OvernightFuelCost);
 
 
         // =====================================================
         // 일일 통계 초기화
         // =====================================================
 
-        mistakeNumber = 0;
+        ResetDailyMistakes();
 
         comboNumber = 0;
 
@@ -1216,6 +1243,7 @@ public class PlayerStatus : MonoBehaviour
         progressSnapshot.successNumber = successNumber;
         progressSnapshot.comboNumber = comboNumber;
         progressSnapshot.mistakeNumber = mistakeNumber;
+        progressSnapshot.mistakeCriteriaCounts = DailyMistakes.Capture();
 
         // Human Parts
         progressSnapshot.humanBody =
@@ -1256,6 +1284,7 @@ public class PlayerStatus : MonoBehaviour
         // Tutorial / Notice
         progressSnapshot.tutorialCompleted =
             tutorialCompleted;
+        progressSnapshot.practiceSamplesCompleted = PracticeSamplesCompleted;
 
         progressSnapshot.fuelLowHintShown =
             fuelLowHintShown;
@@ -1401,6 +1430,7 @@ public class PlayerStatus : MonoBehaviour
 
         mistakeNumber =
             progressSnapshot.mistakeNumber;
+        DailyMistakes.Restore(progressSnapshot.mistakeCriteriaCounts);
 
 
         // Human Parts
@@ -1441,6 +1471,7 @@ public class PlayerStatus : MonoBehaviour
         // Tutorial / Notice
         tutorialCompleted =
             progressSnapshot.tutorialCompleted;
+        PracticeSamplesCompleted = tutorialCompleted ? 3 : Mathf.Clamp(progressSnapshot.practiceSamplesCompleted, 0, 2);
 
         fuelLowHintShown =
             progressSnapshot.fuelLowHintShown;

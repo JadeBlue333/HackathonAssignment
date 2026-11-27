@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using System.Collections;
 using UnityEngine.InputSystem;
@@ -141,6 +142,7 @@ public class InspectionGameManager7 : MonoBehaviour
 
     private InspectionResult currentAnswer;
 
+    private readonly HashSet<InspectionCriterion> currentCriteria = new HashSet<InspectionCriterion>();
     private string currentWrongReason = "";
 
     private Coroutine wrongReasonCoroutine;
@@ -334,6 +336,7 @@ public class InspectionGameManager7 : MonoBehaviour
         string reason
     )
     {
+        currentCriteria.Clear();
         currentWrongReason =
             reason;
     }
@@ -363,6 +366,7 @@ public class InspectionGameManager7 : MonoBehaviour
 
     private void ClearCurrentWrongReason()
     {
+        currentCriteria.Clear();
         currentWrongReason =
             "";
     }
@@ -386,6 +390,7 @@ public class InspectionGameManager7 : MonoBehaviour
                     ? "The box is damaged."
                     : "박스가 손상되어 있습니다."
             );
+            currentCriteria.Add(InspectionCriterion.BoxDamage);
         }
 
 
@@ -396,6 +401,7 @@ public class InspectionGameManager7 : MonoBehaviour
                     ? "There are signs of tampering on the tape."
                     : "테이프에 개봉 흔적이 있습니다."
             );
+            currentCriteria.Add(InspectionCriterion.TapeSeal);
         }
 
 
@@ -409,6 +415,7 @@ public class InspectionGameManager7 : MonoBehaviour
                     ? "There are no signs of tampering on the box or tape."
                     : "박스와 테이프에 개봉 흔적이 없습니다."
             );
+            currentCriteria.Add(InspectionCriterion.SealedBox);
         }
     }
 
@@ -435,6 +442,7 @@ public class InspectionGameManager7 : MonoBehaviour
                     ? "[Discard] Propeller is missing."
                     : "[폐기 필요] 프로펠러가 누락되어 있습니다."
             );
+            currentCriteria.Add(InspectionCriterion.MissingPropeller);
 
             return;
         }
@@ -451,6 +459,7 @@ public class InspectionGameManager7 : MonoBehaviour
                     ? "The front and rear propeller colors do not match."
                     : "프로펠러 앞뒤 색상이 일치하지 않습니다."
             );
+            currentCriteria.Add(InspectionCriterion.PropellerColor);
         }
 
 
@@ -461,6 +470,7 @@ public class InspectionGameManager7 : MonoBehaviour
                     ? "There are stains on the product."
                     : "제품에 얼룩이 있습니다."
             );
+            currentCriteria.Add(InspectionCriterion.MotorStain);
         }
     }
 
@@ -680,6 +690,7 @@ public class InspectionGameManager7 : MonoBehaviour
             SetCurrentWrongReason(
                 "미개봉 제품을 개봉했습니다."
             );
+            currentCriteria.Add(InspectionCriterion.SealedBox);
         }
 
 
@@ -888,7 +899,7 @@ public class InspectionGameManager7 : MonoBehaviour
 
 
             wrongCount++;
-            PlayerStatus.Instance.mistakeNumber++;
+            PlayerStatus.Instance.RecordInspectionMistake(currentCriteria);
 
 
             comboCount =

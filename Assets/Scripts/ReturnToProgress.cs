@@ -23,7 +23,7 @@ public class ReturnToProgress : MonoBehaviour
 
             // 이번 작업의 연속 성공 / 실수 기록 제거
             PlayerStatus.Instance.comboNumber = 0;
-            PlayerStatus.Instance.mistakeNumber = 0;
+            PlayerStatus.Instance.ResetDailyMistakes();
         }
 
 

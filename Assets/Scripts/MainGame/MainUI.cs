@@ -300,6 +300,9 @@ public class MainUI : MonoBehaviour
         // ChatController가 별도로 담당
         // =====================================================
 
+        if (player.NeedsFirstShiftTraining && endWorkPanel != null && endWorkPanel.activeSelf)
+            endWorkPanel.SetActive(false);
+
         HandleSkillPanelInput();
 
         HandleShortcutInput();
@@ -316,7 +319,7 @@ public class MainUI : MonoBehaviour
         // PauseUI가 없을 때만 시간 진행
         // =====================================================
 
-        if (!IsTimePausedByUI())
+        if (!player.NeedsFirstShiftTraining && !IsTimePausedByUI())
         {
             UpdateClock(
                 true
@@ -426,7 +429,7 @@ public class MainUI : MonoBehaviour
         // =====================================================
 
         if (
-            Keyboard.current.pKey
+            !player.NeedsFirstShiftTraining && Keyboard.current.pKey
                 .wasPressedThisFrame
         )
         {
@@ -790,7 +793,7 @@ public class MainUI : MonoBehaviour
 
     public void EndWorkDay()
     {
-        if (dayEnding)
+        if (dayEnding || (player != null && player.NeedsFirstShiftTraining))
             return;
 
 

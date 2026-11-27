@@ -46,7 +46,7 @@ public class D9SensitivityHintTrigger : MonoBehaviour
         }
 
         // D-9에서만 표시
-        if (PlayerStatus.Instance.currentDay != 9)
+        if (PlayerStatus.Instance.currentDay != 9 || PlayerStatus.Instance.NeedsFirstShiftTraining)
         {
             return;
         }

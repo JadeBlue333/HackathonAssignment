@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using System.Collections;
 using UnityEngine.InputSystem;
@@ -278,6 +279,7 @@ public class InspectionGameManager : MonoBehaviour
 
     private InspectionResult currentAnswer;
 
+    private readonly HashSet<InspectionCriterion> currentCriteria = new HashSet<InspectionCriterion>();
     private string currentWrongReason = "";
 
     private Coroutine wrongReasonCoroutine;
@@ -517,6 +519,7 @@ public class InspectionGameManager : MonoBehaviour
         string reason
     )
     {
+        currentCriteria.Clear();
         currentWrongReason =
             reason;
     }
@@ -546,6 +549,7 @@ public class InspectionGameManager : MonoBehaviour
 
     private void ClearCurrentWrongReason()
     {
+        currentCriteria.Clear();
         currentWrongReason =
             "";
     }
@@ -573,6 +577,7 @@ public class InspectionGameManager : MonoBehaviour
                     ? "The box is damaged."
                     : "박스가 손상되어 있습니다."
             );
+            currentCriteria.Add(InspectionCriterion.BoxDamage);
         }
 
 
@@ -584,6 +589,7 @@ public class InspectionGameManager : MonoBehaviour
                     ? "The tape shows signs of opening."
                     : "테이프에 개봉 흔적이 있습니다."
             );
+            currentCriteria.Add(InspectionCriterion.TapeSeal);
         }
 
 
@@ -598,6 +604,7 @@ public class InspectionGameManager : MonoBehaviour
                     ? "The box and tape show no signs of opening."
                     : "박스와 테이프에 개봉 흔적이 없습니다."
             );
+            currentCriteria.Add(InspectionCriterion.SealedBox);
         }
     }
 
@@ -655,6 +662,7 @@ public class InspectionGameManager : MonoBehaviour
                         ? "[Discard] Front and rear propellers are missing."
                         : "[폐기 필요] 앞뒤 프로펠러가 누락되어 있습니다."
                 );
+                currentCriteria.Add(InspectionCriterion.MissingBoth);
             }
 
             // 앞 프로펠러만 필수 조건에 걸림
@@ -665,6 +673,7 @@ public class InspectionGameManager : MonoBehaviour
                         ? "[Discard] Front propeller is missing."
                         : "[폐기 필요] 앞 프로펠러가 누락되어 있습니다."
                 );
+                currentCriteria.Add(InspectionCriterion.MissingFront);
             }
 
             // 뒤 프로펠러만 필수 조건에 걸림
@@ -675,6 +684,7 @@ public class InspectionGameManager : MonoBehaviour
                         ? "[Discard] Rear propeller is missing."
                         : "[폐기 필요] 뒤 프로펠러가 누락되어 있습니다."
                 );
+                currentCriteria.Add(InspectionCriterion.MissingRear);
             }
 
 
@@ -706,6 +716,7 @@ public class InspectionGameManager : MonoBehaviour
                     ? "The motor has stains."
                     : "모터에 얼룩이 있습니다."
             );
+            currentCriteria.Add(InspectionCriterion.MotorStain);
 
             issueCount++;
         }
@@ -738,6 +749,7 @@ public class InspectionGameManager : MonoBehaviour
                     ? "The front and rear propeller numbers do not match."
                     : "프로펠러 앞뒤 번호가 다릅니다."
             );
+            currentCriteria.Add(InspectionCriterion.PropellerNumber);
 
             issueCount++;
         }
@@ -758,6 +770,7 @@ public class InspectionGameManager : MonoBehaviour
                     ? "The propeller colors do not match."
                     : "프로펠러 색상이 다릅니다."
             );
+            currentCriteria.Add(InspectionCriterion.PropellerColor);
 
             issueCount++;
         }
@@ -1061,6 +1074,7 @@ public class InspectionGameManager : MonoBehaviour
                     ? "You opened an unopened product."
                     : "미개봉 제품을 개봉했습니다."
             );
+            currentCriteria.Add(InspectionCriterion.SealedBox);
         }
 
 
@@ -1393,8 +1407,7 @@ public class InspectionGameManager : MonoBehaviour
 
             wrongCount++;
 
-            PlayerStatus.Instance
-                .mistakeNumber++;
+            PlayerStatus.Instance.RecordInspectionMistake(currentCriteria);
 
 
             // =================================================

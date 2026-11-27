@@ -15,17 +15,49 @@ public class ReportUI : MonoBehaviour
     [SerializeField] private TMP_Text mistakeNum;
     [SerializeField] private TMP_Text finalTrustText;
 
+    [Header("Most frequent inspection mistake")]
+    [SerializeField] private TMP_Text topMistakeReason;
+    [SerializeField] private TMP_Text topMistakeCount;
+
     [Header("Fuel Purchase")]
     public Toggle fuelToggle;
 
     private const int FuelPrice = 20;
     private const int FuelAmount = 30;
-    private int fuelRecovery = 0;
+    [SerializeField] private TMP_Text reportNotice;
 
     private void Start()
     {
         fuelToggle.onValueChanged.AddListener(OnFuelToggleChanged);
         RefreshUI();
+        ShowTopMistake();
+        if (PlayerStatus.Instance.currentDay == 9 && reportNotice != null)
+        {
+            bool canBuy = PlayerStatus.Instance.money + PlayerStatus.Instance.earnings >= FuelPrice;
+            if (LanguageManager.Instance.isEnglish)
+                reportNotice.text = canBuy
+                    ? "First shift complete.\\nToggle fuel to compare tomorrow’s fuel and your balance.\\nSelect Power OFF to confirm."
+                    : "First shift complete.\\nFuel costs 20C. Check tomorrow’s fuel and your balance.\\nSelect Power OFF to confirm.";
+            else
+                reportNotice.text = canBuy
+                    ? "첫 근무를 마쳤습니다.\\n연료 구매를 켜고 꺼서 내일 연료와 잔액을 비교하세요.\\n[전원 OFF]를 누르면 정산이 확정됩니다."
+                    : "첫 근무를 마쳤습니다.\\n연료 구매에는 20C가 필요합니다. 내일 연료와 잔액을 확인하세요.\\n[전원 OFF]를 누르면 정산이 확정됩니다.";
+        }
+    }
+
+    private void ShowTopMistake()
+    {
+        var player = PlayerStatus.Instance;
+        bool hasReason = player.DailyMistakes.TryGetMostFrequent(out var criterion, out int count);
+        topMistakeReason.gameObject.SetActive(hasReason);
+        if (!hasReason)
+            return;
+
+        bool english = LanguageManager.Instance.isEnglish;
+        string heading = english ? "Top miss" : "최다 실수";
+        string reason = DailyInspectionMistakes.GetLabel(criterion, english);
+        topMistakeReason.text = $"<size=90%><color=#E19C79>{heading}</color></size><pos=58>{reason}";
+        topMistakeCount.text = english ? $"×{count}" : $"{count}회";
     }
 
     private void OnDestroy()
@@ -43,59 +75,25 @@ public class ReportUI : MonoBehaviour
     {
         PlayerStatus ps = PlayerStatus.Instance;
 
-        int fuel = ps.fuel;
         int totalMoney = ps.money + ps.earnings;
+        bool canBuyFuel = totalMoney >= FuelPrice;
+        fuelToggle.interactable = canBuyFuel;
+        if (!canBuyFuel)
+            fuelToggle.SetIsOnWithoutNotify(false);
 
-        // 현재 보유 가능한 돈
-        int availableMoney = ps.money + ps.earnings;
-
-        // 돈이 FuelPrice보다 많을 때만 토글 가능
-        if (fuelToggle != null)
+        int fuel = ps.fuel;
+        if (fuelToggle.isOn)
         {
-            fuelToggle.interactable = availableMoney >= FuelPrice;
-
-            /*
-            if (availableMoney < FuelPrice && fuelToggle.isOn)
-            {
-                fuelToggle.isOn = false;
-            }
-            */
-        }
-
-        // 연료 구매 선택
-        if (fuelToggle != null && fuelToggle.isOn)
-        {
-            fuel += FuelAmount;
             totalMoney -= FuelPrice;
+            fuel = Mathf.Min(PlayerStatus.MaxFuel, fuel + FuelAmount);
         }
-
-        if (ps.fuelRecoveryLevel == 0)
-            fuelRecovery = 0;
-        else if (ps.fuelRecoveryLevel == 1)
-            fuelRecovery = 20;
-        else if (ps.fuelRecoveryLevel == 2)
-            fuelRecovery = 30;
-        else if (ps.fuelRecoveryLevel == 3)
-            fuelRecovery = 45;
-
-        if (LanguageManager.Instance.isEnglish)
+        if (ps.currentDay > 0)
         {
-            if (fuel - 10 + fuelRecovery == 0)
-                fuelLeftText.text = $"Expected Fuel Tomorrow: 0";
-            else if (fuel - 10 + fuelRecovery <= 100 && fuel - 10 + fuelRecovery > 0)
-                fuelLeftText.text = $"Expected Fuel Tomorrow: {fuel - 10 + fuelRecovery}";
-            else
-                fuelLeftText.text = $"Expected Fuel Tomorrow: 100";
+            fuel = Mathf.Max(0, fuel - PlayerStatus.OvernightFuelCost);
+            fuel = Mathf.Min(PlayerStatus.MaxFuel, fuel + ps.GetFuelRecoveryAmount());
         }
-        else
-        {
-            if (fuel - 10 + fuelRecovery == 0)
-                fuelLeftText.text = $"내일 예상 연료: 0";
-            else if (fuel - 10 + fuelRecovery <= 100 && fuel - 10 + fuelRecovery > 0)
-                fuelLeftText.text = $"내일 예상 연료: {fuel - 10 + fuelRecovery}";
-            else
-                fuelLeftText.text = $"내일 예상 연료: 100";
-        }
+        fuelLeftText.text = LanguageManager.Instance.isEnglish
+            ? $"Expected Fuel Tomorrow: {fuel}" : $"내일 예상 연료: {fuel}";
 
         originalMoneyText.text = $"{ps.money}C";
         earnedMoneyText.text = $"{ps.earnings}C";

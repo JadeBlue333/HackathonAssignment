@@ -57,6 +57,19 @@ public class GoToThisScene : MonoBehaviour
     // Button
     // =========================================================
 
+    private bool confirmingReport;
+
+    public void ConfirmReport(ReportUI displayedReport)
+    {
+        if (confirmingReport || displayedReport == null)
+            return;
+
+        confirmingReport = true;
+        reportUI = displayedReport;
+        reportUI.fuelToggle.interactable = false;
+        nextSceneButton();
+    }
+
     public void nextSceneButton()
     {
         StartCoroutine(nextScene());

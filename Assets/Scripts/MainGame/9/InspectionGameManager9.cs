@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using System.Collections;
 using UnityEngine.InputSystem;
@@ -143,10 +144,17 @@ public class InspectionGameManager9 : MonoBehaviour
     // =========================================================
 
     // 미개봉 박스를 잘못 열었는지
+    [Header("First shift")]
+    [SerializeField] private TMP_Text firstShiftPrompt;
+    private bool guidedShift;
+    private Coroutine promptTimeout;
+    private bool Practicing => PlayerStatus.Instance.NeedsFirstShiftTraining;
+
     private bool openedWrongBox = false;
 
     private InspectionResult currentAnswer;
 
+    private readonly HashSet<InspectionCriterion> currentCriteria = new HashSet<InspectionCriterion>();
     private string currentWrongReason = "";
 
     private Coroutine wrongReasonCoroutine;
@@ -168,6 +176,10 @@ public class InspectionGameManager9 : MonoBehaviour
 
     private IEnumerator Start()
     {
+        boxButtons.SetActive(false);
+        motorButtons.SetActive(false);
+        SetPromptVisible(false);
+
         if (wrongReasonUI != null)
         {
             wrongReasonCanvasGroup =
@@ -198,8 +210,8 @@ public class InspectionGameManager9 : MonoBehaviour
         );
 
 
-        comboCount =
-            PlayerStatus.Instance.comboNumber;
+        guidedShift = Practicing;
+        comboCount = PlayerStatus.Instance.comboNumber;
 
 
         GenerateQuestion();
@@ -360,6 +372,7 @@ public class InspectionGameManager9 : MonoBehaviour
         string reason
     )
     {
+        currentCriteria.Clear();
         currentWrongReason =
             reason;
     }
@@ -389,6 +402,7 @@ public class InspectionGameManager9 : MonoBehaviour
 
     private void ClearCurrentWrongReason()
     {
+        currentCriteria.Clear();
         currentWrongReason =
             "";
     }
@@ -418,6 +432,7 @@ public class InspectionGameManager9 : MonoBehaviour
                     ? "The box is damaged."
                     : "박스가 손상되어 있습니다."
             );
+            currentCriteria.Add(InspectionCriterion.BoxDamage);
         }
 
 
@@ -432,6 +447,7 @@ public class InspectionGameManager9 : MonoBehaviour
                     ? "The tape shows signs of opening."
                     : "테이프에 개봉 흔적이 있습니다."
             );
+            currentCriteria.Add(InspectionCriterion.TapeSeal);
         }
 
 
@@ -449,6 +465,7 @@ public class InspectionGameManager9 : MonoBehaviour
                     ? "The box and tape show no signs of opening."
                     : "박스와 테이프에 개봉 흔적이 없습니다."
             );
+            currentCriteria.Add(InspectionCriterion.SealedBox);
         }
     }
 
@@ -482,6 +499,7 @@ public class InspectionGameManager9 : MonoBehaviour
                     ? "The front and rear propeller colors match."
                     : "프로펠러 앞뒤 색상이 일치합니다."
             );
+            currentCriteria.Add(InspectionCriterion.PropellerColor);
         }
         else
         {
@@ -490,6 +508,7 @@ public class InspectionGameManager9 : MonoBehaviour
                     ? "The front and rear propeller colors do not match."
                     : "프로펠러 앞뒤 색상이 일치하지 않습니다."
             );
+            currentCriteria.Add(InspectionCriterion.PropellerColor);
         }
     }
 
@@ -627,8 +646,29 @@ public class InspectionGameManager9 : MonoBehaviour
         ClearCurrentWrongReason();
 
 
-        currentAnswer =
-            boxMatchManager.CreateNextMatch();
+        if (Practicing)
+        {
+            int sample = PlayerStatus.Instance.PracticeSamplesCompleted;
+            currentAnswer = boxMatchManager.CreatePracticeBox(openedTape: sample > 0);
+            switch (sample)
+            {
+                case 0:
+                    PracticeHint("드래그해서 상자의 윗면을 보세요. 봉인이 온전하면 [미개봉]입니다.",
+                        "Drag to inspect the top. If the seal is intact, choose Unopened.");
+                    break;
+                case 1:
+                    PracticeHint("테이프 아래에 개봉 흔적이 있습니다. 상자를 열어 내부를 확인하세요.",
+                        "Look beneath the tape for an opening mark. Open the box to inspect it.");
+                    break;
+                default:
+                    PracticeHint("이번 반품은 직접 검수해 보세요.", "Inspect this return on your own.");
+                    break;
+            }
+        }
+        else
+        {
+            currentAnswer = boxMatchManager.CreateNextMatch();
+        }
 
 
         // 현재 박스 상태 저장
@@ -682,22 +722,35 @@ public class InspectionGameManager9 : MonoBehaviour
 
     public void SelectUnopened()
     {
-        CheckAnswer(
-            InspectionResult.Unopened
-        );
+        if (!boxButtons.activeInHierarchy)
+            return;
 
-
-        if (boxButtons != null)
+        if (Practicing && currentAnswer != InspectionResult.Unopened)
         {
-            boxButtons.SetActive(
-                false
-            );
+            PracticeHint("상자를 돌려 테이프 아래의 흔적을 다시 확인하세요.",
+                "Turn the box and check beneath the tape again.");
+            return;
         }
-    }
 
+        boxButtons.SetActive(false);
+        if (Practicing)
+            PassSample();
+        else
+            CheckAnswer(InspectionResult.Unopened);
+    }
 
     public void SelectOpened()
     {
+        if (!boxButtons.activeInHierarchy)
+            return;
+
+        if (Practicing && currentAnswer == InspectionResult.Unopened)
+        {
+            PracticeHint("봉인이 온전합니다. 상자를 열기 전에 접합선을 다시 확인하세요.",
+                "The seal is intact. Check the seam again before opening.");
+            return;
+        }
+
         PlaySfx(
             openBoxSfx,
             openBoxVolume
@@ -728,6 +781,7 @@ public class InspectionGameManager9 : MonoBehaviour
                     ? "You opened an unopened product."
                     : "미개봉 제품을 개봉했습니다."
             );
+            currentCriteria.Add(InspectionCriterion.SealedBox);
         }
 
 
@@ -743,9 +797,18 @@ public class InspectionGameManager9 : MonoBehaviour
         // 모터 생성
         // =====================================================
 
-        currentAnswer =
-            motorMatchManager
-                .CreateNextMatch();
+        if (Practicing)
+        {
+            bool matching = PlayerStatus.Instance.PracticeSamplesCompleted == 1;
+            currentAnswer = motorMatchManager.CreatePracticeMotor(matching);
+            if (matching)
+                PracticeHint("모터를 뒤집어 보세요. 앞뒤 프로펠러 색이 같으면 A, 다르면 B입니다.",
+                    "Turn the motor over. Matching propeller colors mean A. Different colors mean B.");
+        }
+        else
+        {
+            currentAnswer = motorMatchManager.CreateNextMatch();
+        }
 
 
         // =====================================================
@@ -788,89 +851,82 @@ public class InspectionGameManager9 : MonoBehaviour
     // Motor Selection
     // =========================================================
 
-    public void SelectA()
+    public void SelectA() => SelectMotor(InspectionResult.A);
+    public void SelectB() => SelectMotor(InspectionResult.B);
+    public void SelectC() => SelectMotor(InspectionResult.C);
+    public void SelectDiscard() => SelectMotor(InspectionResult.Discard);
+
+    private void SelectMotor(InspectionResult answer)
     {
-        if (motorButtons != null)
+        if (!motorButtons.activeInHierarchy)
+            return;
+
+        if (Practicing && answer != currentAnswer)
         {
-            motorButtons.SetActive(
-                false
-            );
+            PracticeHint("뒤쪽 프로펠러도 같은 색인가요? 모터를 뒤집어 다시 비교하세요.",
+                "Is the rear propeller the same color? Turn the motor over and compare again.");
+            return;
         }
 
-
-        CheckAnswer(
-            InspectionResult.A
-        );
-
-
-        motorMatchManager
-            .RemoveCurrentMotor();
+        motorButtons.SetActive(false);
+        motorMatchManager.RemoveCurrentMotor();
+        if (Practicing)
+            PassSample();
+        else
+            CheckAnswer(answer);
     }
 
-
-    public void SelectB()
+    private void PassSample()
     {
-        if (motorButtons != null)
+        PlaySfx(correctSfx, correctVolume);
+        PlayerStatus.Instance.PassPracticeSample();
+        if (!Practicing)
         {
-            motorButtons.SetActive(
-                false
-            );
+            // Retrying the paid shift should start with a fresh clock and an empty ledger.
+            if (SaveManager.Instance != null)
+                SaveManager.Instance.SaveDailyCheckpoint();
+
+            TimedPrompt("실제 근무 시작", "PAID SHIFT",
+                "다음 반품부터 수익과 연료가 정산됩니다.", "The next return earns pay and uses fuel.");
         }
-
-
-        CheckAnswer(
-            InspectionResult.B
-        );
-
-
-        motorMatchManager
-            .RemoveCurrentMotor();
+        GenerateQuestion();
     }
 
-
-    public void SelectC()
+    private void PracticeHint(string korean, string english)
     {
-        if (motorButtons != null)
-        {
-            motorButtons.SetActive(
-                false
-            );
-        }
-
-
-        CheckAnswer(
-            InspectionResult.C
-        );
-
-
-        motorMatchManager
-            .RemoveCurrentMotor();
+        int number = PlayerStatus.Instance.PracticeSamplesCompleted + 1;
+        ShowPrompt(IsEnglish() ? $"FIELD TRAINING   {number} / 3" : $"현장 교육   {number} / 3",
+            IsEnglish() ? english : korean);
     }
 
-
-    public void SelectDiscard()
+    private void TimedPrompt(string headingKr, string headingEn, string kr, string en)
     {
-        if (motorButtons != null)
-        {
-            motorButtons.SetActive(
-                false
-            );
-        }
-
-
-        CheckAnswer(
-            InspectionResult.Discard
-        );
-
-
-        motorMatchManager
-            .RemoveCurrentMotor();
+        if (promptTimeout != null)
+            StopCoroutine(promptTimeout);
+        ShowPrompt(IsEnglish() ? headingEn : headingKr, IsEnglish() ? en : kr);
+        promptTimeout = StartCoroutine(HidePromptAfterDelay());
     }
 
+    private void ShowPrompt(string heading, string message)
+    {
+        if (firstShiftPrompt == null)
+            return;
+        firstShiftPrompt.text = $"<size=80%><color=#FF9559>{heading}</color></size>\\n{message}";
+        SetPromptVisible(true);
+    }
 
-    // =========================================================
-    // Answer Check
-    // =========================================================
+    private IEnumerator HidePromptAfterDelay()
+    {
+        yield return new WaitForSeconds(7f);
+        SetPromptVisible(false);
+        promptTimeout = null;
+    }
+
+    private void SetPromptVisible(bool visible)
+    {
+        if (firstShiftPrompt != null)
+            firstShiftPrompt.transform.parent.gameObject.SetActive(visible);
+    }
 
     private void CheckAnswer(
         InspectionResult playerAnswer
@@ -1021,8 +1077,7 @@ public class InspectionGameManager9 : MonoBehaviour
 
             wrongCount++;
 
-            PlayerStatus.Instance
-                .mistakeNumber++;
+            PlayerStatus.Instance.RecordInspectionMistake(currentCriteria);
 
 
             // =================================================
@@ -1188,6 +1243,13 @@ public class InspectionGameManager9 : MonoBehaviour
         // =====================================================
         // 다음 문제
         // =====================================================
+
+        if (guidedShift && correctCount + wrongCount == 3)
+        {
+            TimedPrompt("첫 퇴근", "END OF SHIFT",
+                "계속 일하거나 [P]를 눌러 오늘 번 크레타와 연료를 정산하세요.",
+                "Keep working, or press [P] to review your pay and fuel.");
+        }
 
         GenerateQuestion();
     }

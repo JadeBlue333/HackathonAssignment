@@ -456,11 +456,6 @@ public class BoxMatchManager : MonoBehaviour
 
     public InspectionResult CreateNextMatch()
     {
-        RemoveCurrentMatch();
-
-        currentBoxNumber++;
-
-
         float safeOpenChance =
             Mathf.Clamp(
                 openChance,
@@ -481,6 +476,21 @@ public class BoxMatchManager : MonoBehaviour
                 100f
             );
 
+        bool openedTape = randomValue < safeOpenChance;
+        bool damagedBox = !openedTape && randomValue < safeOpenChance + safeDemageChance;
+        return SpawnBox(openedTape, damagedBox);
+    }
+
+    public InspectionResult CreatePracticeBox(bool openedTape)
+    {
+        return SpawnBox(openedTape, false);
+    }
+
+    private InspectionResult SpawnBox(bool openedTape, bool damagedBox)
+    {
+        RemoveCurrentMatch();
+        currentBoxNumber++;
+
         GameObject selectedBoxPrefab;
         GameObject selectedTapePrefab;
 
@@ -491,7 +501,7 @@ public class BoxMatchManager : MonoBehaviour
         // Open Tape
         // =====================================================
 
-        if (randomValue < safeOpenChance)
+        if (openedTape)
         {
             selectedBoxPrefab =
                 GetRandomPrefab(normalBoxes);
@@ -511,10 +521,7 @@ public class BoxMatchManager : MonoBehaviour
         // Damage Box
         // =====================================================
 
-        else if (
-            randomValue <
-            safeOpenChance + safeDemageChance
-        )
+        else if (damagedBox)
         {
             selectedBoxPrefab =
                 GetRandomPrefab(demageBoxes);
