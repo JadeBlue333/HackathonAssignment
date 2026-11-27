@@ -657,8 +657,8 @@ public class InspectionGameManager9 : MonoBehaviour
                         "Drag to inspect the top. If the seal is intact, choose Unopened.");
                     break;
                 case 1:
-                    PracticeHint("테이프 아래에 개봉 흔적이 있습니다. 상자를 열어 내부를 확인하세요.",
-                        "Look beneath the tape for an opening mark. Open the box to inspect it.");
+                    PracticeHint("상자를 돌려 옆면도 보세요. 파란 테이프가 검은 테이프를 덮었으면 [개봉]입니다.",
+                        "Check the sides too. If blue tape covers black tape, choose Opened.");
                     break;
                 default:
                     PracticeHint("이번 반품은 직접 검수해 보세요.", "Inspect this return on your own.");
@@ -727,8 +727,8 @@ public class InspectionGameManager9 : MonoBehaviour
 
         if (Practicing && currentAnswer != InspectionResult.Unopened)
         {
-            PracticeHint("상자를 돌려 테이프 아래의 흔적을 다시 확인하세요.",
-                "Turn the box and check beneath the tape again.");
+            PracticeHint("옆면까지 살펴보세요. 파란 테이프가 검은 테이프를 덮었거나 여러 겹이면 [개봉]입니다.",
+                "Check the sides. Blue tape over black tape or extra layers of blue tape mean Opened.");
             return;
         }
 
