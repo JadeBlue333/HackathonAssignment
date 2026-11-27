@@ -366,7 +366,14 @@ public class MotorMatchManager8 : MonoBehaviour
     // 문제 생성
     // =====================================================
 
-    public InspectionResult CreateNextMatch()
+    private enum MotorSample { Random, Complete, MissingRear }
+
+    public InspectionResult CreateNextMatch() => SpawnMotor(MotorSample.Random);
+
+    public InspectionResult CreateIntroMotor(bool missingRear) =>
+        SpawnMotor(missingRear ? MotorSample.MissingRear : MotorSample.Complete);
+
+    private InspectionResult SpawnMotor(MotorSample sample)
     {
         RemoveCurrentMotor();
 
@@ -504,11 +511,9 @@ public class MotorMatchManager8 : MonoBehaviour
             ) < sameColorChance;
 
 
-        bool isComplete =
-            Random.Range(
-                0f,
-                100f
-            ) < completeChance;
+        bool isComplete = sample == MotorSample.Random
+            ? Random.Range(0f, 100f) < completeChance
+            : sample == MotorSample.Complete;
 
 
         // =====================================================
@@ -553,7 +558,12 @@ public class MotorMatchManager8 : MonoBehaviour
         // 부품 존재 / 누락
         // -------------------------------------------------
 
-        if (isComplete)
+        if (sample == MotorSample.MissingRear)
+        {
+            front.gameObject.SetActive(true);
+            back.gameObject.SetActive(false);
+        }
+        else if (isComplete)
         {
             front.gameObject.SetActive(
                 true

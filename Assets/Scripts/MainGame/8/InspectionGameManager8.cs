@@ -144,6 +144,11 @@ public class InspectionGameManager8 : MonoBehaviour
     // =========================================================
 
     // 미개봉 박스를 잘못 열었는지
+    [Header("D-8 inspection update")]
+    [SerializeField] private TMP_Text discardLessonPrompt;
+    private bool usedDiscardRetry;
+    private int IntroMotorIndex => PlayerStatus.Instance.D8IntroMotorsInspected;
+
     private bool openedWrongBox = false;
 
     private InspectionResult currentAnswer;
@@ -170,6 +175,9 @@ public class InspectionGameManager8 : MonoBehaviour
 
     private IEnumerator Start()
     {
+        boxButtons.SetActive(false);
+        motorButtons.SetActive(false);
+
         if (wrongReasonUI != null)
         {
             wrongReasonCanvasGroup =
@@ -489,7 +497,8 @@ public class InspectionGameManager8 : MonoBehaviour
                     ? "[Discard] Propeller is missing."
                     : "[폐기 필요] 프로펠러가 누락되어 있습니다."
             );
-            currentCriteria.Add(InspectionCriterion.MissingPropeller);
+            currentCriteria.Add(IntroMotorIndex == 1
+                ? InspectionCriterion.MissingRear : InspectionCriterion.MissingPropeller);
 
             return;
         }
@@ -658,8 +667,11 @@ public class InspectionGameManager8 : MonoBehaviour
         ClearCurrentWrongReason();
 
 
-        currentAnswer =
-            boxMatchManager.CreateNextMatch();
+        usedDiscardRetry = false;
+        SetDiscardPromptVisible(false);
+        currentAnswer = IntroMotorIndex < 2
+            ? boxMatchManager.CreatePracticeBox(openedTape: true)
+            : boxMatchManager.CreateNextMatch();
 
 
         // 현재 박스 상태로 오답 사유 준비
@@ -706,6 +718,9 @@ public class InspectionGameManager8 : MonoBehaviour
 
     public void SelectUnopened()
     {
+        if (!boxButtons.activeInHierarchy)
+            return;
+
         CheckAnswer(
             InspectionResult.Unopened
         );
@@ -722,6 +737,9 @@ public class InspectionGameManager8 : MonoBehaviour
 
     public void SelectOpened()
     {
+        if (!boxButtons.activeInHierarchy)
+            return;
+
         PlaySfx(
             openBoxSfx,
             openBoxVolume
@@ -768,9 +786,12 @@ public class InspectionGameManager8 : MonoBehaviour
         // 모터 생성
         // =====================================================
 
-        currentAnswer =
-            motorMatchManager
-                .CreateNextMatch();
+        currentAnswer = IntroMotorIndex < 2
+            ? motorMatchManager.CreateIntroMotor(missingRear: IntroMotorIndex == 1)
+            : motorMatchManager.CreateNextMatch();
+
+        if (IntroMotorIndex == 1)
+            ShowDiscardLesson(false);
 
 
         // =====================================================
@@ -809,85 +830,54 @@ public class InspectionGameManager8 : MonoBehaviour
     // Motor Selection
     // =========================================================
 
-    public void SelectA()
+    public void SelectA() => SelectMotor(InspectionResult.A);
+    public void SelectB() => SelectMotor(InspectionResult.B);
+    public void SelectC() => SelectMotor(InspectionResult.C);
+    public void SelectDiscard() => SelectMotor(InspectionResult.Discard);
+
+    private void SelectMotor(InspectionResult answer)
     {
-        if (motorButtons != null)
+        if (!motorButtons.activeInHierarchy)
+            return;
+
+        if (IntroMotorIndex == 1 && !usedDiscardRetry && answer != currentAnswer)
         {
-            motorButtons.SetActive(
-                false
-            );
+            usedDiscardRetry = true;
+            ShowDiscardLesson(true);
+            return;
         }
 
-
-        CheckAnswer(
-            InspectionResult.A
-        );
-
-
-        motorMatchManager
-            .RemoveCurrentMotor();
+        motorButtons.SetActive(false);
+        SetDiscardPromptVisible(false);
+        motorMatchManager.RemoveCurrentMotor();
+        PlayerStatus.Instance.FinishD8IntroMotor();
+        CheckAnswer(answer);
     }
 
-
-    public void SelectB()
+    private void ShowDiscardLesson(bool retry)
     {
-        if (motorButtons != null)
-        {
-            motorButtons.SetActive(
-                false
-            );
-        }
+        if (discardLessonPrompt == null)
+            return;
 
+        bool english = IsEnglish();
+        string heading = english ? "INSPECTION UPDATE" : "검수 지침 갱신";
+        string message;
+        if (retry)
+            message = english ? "Is the rear propeller fitted? Turn the motor over and check again."
+                : "뒤쪽에도 프로펠러가 장착되어 있습니까? 모터를 뒤집어 다시 확인하세요.";
+        else
+            message = english ? "Discard the motor if either propeller is missing."
+                : "앞뒤 프로펠러 중 하나라도 없으면 폐기하십시오.";
 
-        CheckAnswer(
-            InspectionResult.B
-        );
-
-
-        motorMatchManager
-            .RemoveCurrentMotor();
+        discardLessonPrompt.text = $"<size=80%><color=#FF9559>{heading}</color></size>\n{message}";
+        SetDiscardPromptVisible(true);
     }
 
-
-    public void SelectC()
+    private void SetDiscardPromptVisible(bool visible)
     {
-        if (motorButtons != null)
-        {
-            motorButtons.SetActive(
-                false
-            );
-        }
-
-
-        CheckAnswer(
-            InspectionResult.C
-        );
-
-
-        motorMatchManager
-            .RemoveCurrentMotor();
+        if (discardLessonPrompt != null)
+            discardLessonPrompt.transform.parent.gameObject.SetActive(visible);
     }
-
-
-    public void SelectDiscard()
-    {
-        if (motorButtons != null)
-        {
-            motorButtons.SetActive(
-                false
-            );
-        }
-
-
-        CheckAnswer(
-            InspectionResult.Discard
-        );
-
-
-        motorMatchManager
-            .RemoveCurrentMotor();
-    }
-
 
     // =========================================================
     // Answer Check

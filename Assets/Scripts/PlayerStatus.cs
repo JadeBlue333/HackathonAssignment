@@ -51,6 +51,7 @@ public class PlayerStatus : MonoBehaviour
         // Tutorial / Notice
         public bool tutorialCompleted;
         public int practiceSamplesCompleted;
+        public int d8IntroMotorsInspected;
         public bool fuelLowHintShown;
         public bool moneySkillHintShown;
         public bool humanPartHintShown;
@@ -184,6 +185,7 @@ public class PlayerStatus : MonoBehaviour
 
         tutorialCompleted = false;
         PracticeSamplesCompleted = 0;
+        D8IntroMotorsInspected = 0;
 
         fuelLowHintShown = false;
 
@@ -427,6 +429,14 @@ public class PlayerStatus : MonoBehaviour
     [Tooltip("튜토리얼 완료 여부")]
     public bool tutorialCompleted = false;
     public int PracticeSamplesCompleted { get; private set; }
+    public int D8IntroMotorsInspected { get; private set; }
+
+    public void FinishD8IntroMotor()
+    {
+        if (currentDay == 8 && D8IntroMotorsInspected < 2)
+            D8IntroMotorsInspected++;
+    }
+
     public bool NeedsFirstShiftTraining => currentDay == 9 && !tutorialCompleted;
 
     public void PassPracticeSample()
@@ -1012,6 +1022,9 @@ public class PlayerStatus : MonoBehaviour
         // 다음 날짜
         // =====================================================
 
+        if (currentDay == 9)
+            D8IntroMotorsInspected = 0;
+
         if (currentDay > 0)
         {
             currentDay--;
@@ -1285,6 +1298,7 @@ public class PlayerStatus : MonoBehaviour
         progressSnapshot.tutorialCompleted =
             tutorialCompleted;
         progressSnapshot.practiceSamplesCompleted = PracticeSamplesCompleted;
+        progressSnapshot.d8IntroMotorsInspected = D8IntroMotorsInspected;
 
         progressSnapshot.fuelLowHintShown =
             fuelLowHintShown;
@@ -1471,6 +1485,7 @@ public class PlayerStatus : MonoBehaviour
         // Tutorial / Notice
         tutorialCompleted =
             progressSnapshot.tutorialCompleted;
+        D8IntroMotorsInspected = Mathf.Clamp(progressSnapshot.d8IntroMotorsInspected, 0, 2);
         PracticeSamplesCompleted = tutorialCompleted ? 3 : Mathf.Clamp(progressSnapshot.practiceSamplesCompleted, 0, 2);
 
         fuelLowHintShown =
