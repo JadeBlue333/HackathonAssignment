@@ -5987,9 +5987,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uC624\uB298 \uC5D4\uB529\uC744 \uB9DE\uC774\uD558\uACE0 \uB098\uBA74
-    \uAC8C\uC784\uC774 \uCD08\uAE30\uD654\uB429\uB2C8\uB2E4.\n\uC2E0\uC911\uD558\uAC8C
-    \uC120\uD0DD\uD558\uC138\uC694."
+  m_text: "Your choices today determine the ending.\nAfterward, you'll return here."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bd335c2ad9232934b84cde3e8a9b6207, type: 2}
   m_sharedMaterial: {fileID: 1949642620578753918, guid: bd335c2ad9232934b84cde3e8a9b6207, type: 2}
@@ -15758,9 +15756,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uC624\uB298 \uC5D4\uB529\uC744 \uB9DE\uC774\uD558\uACE0 \uB098\uBA74
-    \uAC8C\uC784\uC774 \uCD08\uAE30\uD654\uB429\uB2C8\uB2E4.\n\uC2E0\uC911\uD558\uAC8C
-    \uC120\uD0DD\uD558\uC138\uC694."
+  m_text: "\uc624\ub298\uc758 \uc120\ud0dd\uc5d0 \ub530\ub77c \uc5d4\ub529\uc774 \ub2ec\ub77c\uc9d1\ub2c8\ub2e4.\n\uc5d4\ub529\uc744 \ubcf8 \ub4a4\uc5d0\ub294 \uc774 \ud654\uba74\uc73c\ub85c \ub3cc\uc544\uc635\ub2c8\ub2e4."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bd335c2ad9232934b84cde3e8a9b6207, type: 2}
   m_sharedMaterial: {fileID: 1949642620578753918, guid: bd335c2ad9232934b84cde3e8a9b6207, type: 2}

@@ -46,7 +46,7 @@ public class NewGameModePicker : MonoBehaviour
         firstIcon.sprite = clockSymbol;
         SetCard(firstTitle, firstDescription, firstRules,
             english ? "Exhibition" : "전시 체험",
-            english ? "Kronos writes after your first paid check." : "첫 유료 검수 뒤 크로노스의 채팅이 와요.",
+            english ? "Get a feel for the game in a short session." : "짧은 시간에 게임을 체험하기 좋아요.",
             ShiftLength(90));
         SetCard(secondTitle, secondDescription, secondRules,
             english ? "Standard" : "일반 플레이",

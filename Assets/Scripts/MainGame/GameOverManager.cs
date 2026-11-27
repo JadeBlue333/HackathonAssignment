@@ -41,7 +41,7 @@ public class GameOverManager : MonoBehaviour
         // ==========================================
         // 2. Fuel이 0이 아니면 Trust 검사
         // ==========================================
-        if (PlayerStatus.Instance.trust + PlayerStatus.Instance.trustChange <= 0)
+        else if (PlayerStatus.Instance.trust + PlayerStatus.Instance.trustChange <= 0)
         {
             sceneChanging = true;
 

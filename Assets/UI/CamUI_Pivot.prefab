@@ -689,11 +689,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::D9SensitivityHintTrigger
   hintNotice: {fileID: 3309455946369301299}
-  hintMessageKR: "[ESC] \uC124\uC815 (\uC88C\uCE21 \uC0C1\uB2E8 \uD1B1\uB2C8\uBC14\uD034)\uC5D0\uC11C\n\uBB3C\uCCB4
+  hintMessageKR: "[O] \uC124\uC815 (\uC88C\uCE21 \uC0C1\uB2E8 \uD1B1\uB2C8\uBC14\uD034)\uC5D0\uC11C\n\uBB3C\uCCB4
     \uD68C\uC804 \uAC10\uB3C4\uB97C \uC870\uC808\uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4."
   hintMessageEN: 'You can adjust object rotation sensitivity in
 
-    [ESC] Settings
+    [O] Settings
     (gear icon, top left).'
   showDelay: 1
 --- !u!1 &1368746803325747473
@@ -2557,8 +2557,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uD760\uB0D0\uC74C\uB0D0\uB9C1 \uAC80\uC0AC\uC880\n\uC74C\uB0D0 \uC774\uAC83\uB3C4
-    \uAC80\uC0AC\uC880\n\uD760\uB0D0 3\uC904\uAE4C\uC9C0 \uAC00\uB2A5"
+  m_text: ""
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0faecffc0b18f0445901be6ade99f108, type: 2}
   m_sharedMaterial: {fileID: 5683225789139700101, guid: 0faecffc0b18f0445901be6ade99f108, type: 2}
@@ -3392,8 +3391,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uD760\uB0D0\uC74C\uB0D0\uB9C1 \uAC80\uC0AC\uC880\n\uC74C\uB0D0 \uC774\uAC83\uB3C4
-    \uAC80\uC0AC\uC880\n\uD760\uB0D0 3\uC904\uAE4C\uC9C0 \uAC00\uB2A5"
+  m_text: ""
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0faecffc0b18f0445901be6ade99f108, type: 2}
   m_sharedMaterial: {fileID: 5683225789139700101, guid: 0faecffc0b18f0445901be6ade99f108, type: 2}

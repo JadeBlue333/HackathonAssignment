@@ -117,6 +117,7 @@ public class CeoDialogue : MonoBehaviour
                 Debug.Log("ÇöÀç ¾À ÀÌ¸§: " + goToThisScene.sceneName);
 
                 goToThisScene.nextSceneButton();
+                enabled = false;
             }
             else
             {
@@ -228,7 +229,7 @@ public class CeoDialogue : MonoBehaviour
         selectedLastDialogue = lastDialogue2;
 
         if (PlayerStatus.Instance.isHuman)
-            goToThisScene.sceneName = "Date";
+            goToThisScene.sceneName = "DATE";
         else
             goToThisScene.sceneName = "Ending2";
 

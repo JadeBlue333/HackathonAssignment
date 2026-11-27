@@ -6,6 +6,11 @@ public class LanguageManager : MonoBehaviour
 {
     public static LanguageManager Instance;
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+    [System.Runtime.InteropServices.DllImport("__Internal")]
+    private static extern void DDaySetWebLanguage(int isEnglish);
+#endif
+
 
     // =========================================================
     // Language
@@ -20,8 +25,8 @@ public class LanguageManager : MonoBehaviour
     // Language Canvas
     // =========================================================
 
-    private CanvasGroup canvasKR;
-    private CanvasGroup canvasEN;
+    private readonly List<CanvasGroup> canvasKR = new List<CanvasGroup>();
+    private readonly List<CanvasGroup> canvasEN = new List<CanvasGroup>();
 
 
     // =========================================================
@@ -106,8 +111,8 @@ public class LanguageManager : MonoBehaviour
 
     private void SetupLanguageObjects()
     {
-        canvasKR = null;
-        canvasEN = null;
+        canvasKR.Clear();
+        canvasEN.Clear();
 
 
         koreanObjects.Clear();
@@ -148,39 +153,13 @@ public class LanguageManager : MonoBehaviour
         // Korean Canvas
         // -----------------------------------------------------
 
-        if (parent.name == "Canvas_KR")
+        if (parent.name == "Canvas_KR" || parent.name == "Canvas_EN")
         {
-            canvasKR =
-                parent.GetComponent<CanvasGroup>();
+            if (!obj.TryGetComponent(out CanvasGroup group))
+                group = obj.AddComponent<CanvasGroup>();
 
-
-            if (canvasKR == null)
-            {
-                canvasKR =
-                    parent.gameObject
-                        .AddComponent<CanvasGroup>();
-            }
+            (parent.name == "Canvas_KR" ? canvasKR : canvasEN).Add(group);
         }
-
-
-        // -----------------------------------------------------
-        // English Canvas
-        // -----------------------------------------------------
-
-        else if (parent.name == "Canvas_EN")
-        {
-            canvasEN =
-                parent.GetComponent<CanvasGroup>();
-
-
-            if (canvasEN == null)
-            {
-                canvasEN =
-                    parent.gameObject
-                        .AddComponent<CanvasGroup>();
-            }
-        }
-
 
         // -----------------------------------------------------
         // Korean Tag
@@ -231,6 +210,9 @@ public class LanguageManager : MonoBehaviour
     {
         UpdateCanvas();
         UpdateTaggedObjects();
+#if UNITY_WEBGL && !UNITY_EDITOR
+        DDaySetWebLanguage(isEnglish ? 1 : 0);
+#endif
     }
 
 
@@ -240,40 +222,23 @@ public class LanguageManager : MonoBehaviour
 
     private void UpdateCanvas()
     {
-        // -----------------------------------------------------
-        // Korean Canvas
-        // -----------------------------------------------------
-
-        if (canvasKR != null)
-        {
-            canvasKR.alpha =
-                isEnglish ? 0f : 1f;
-
-            canvasKR.interactable =
-                !isEnglish;
-
-            canvasKR.blocksRaycasts =
-                !isEnglish;
-        }
-
-
-        // -----------------------------------------------------
-        // English Canvas
-        // -----------------------------------------------------
-
-        if (canvasEN != null)
-        {
-            canvasEN.alpha =
-                isEnglish ? 1f : 0f;
-
-            canvasEN.interactable =
-                isEnglish;
-
-            canvasEN.blocksRaycasts =
-                isEnglish;
-        }
+        SetCanvases(isEnglish ? canvasKR : canvasEN, false);
+        SetCanvases(isEnglish ? canvasEN : canvasKR, true);
     }
 
+    private static void SetCanvases(List<CanvasGroup> groups, bool visible)
+    {
+        foreach (CanvasGroup group in groups)
+        {
+            if (group == null)
+                continue;
+
+            group.alpha = visible ? 1f : 0f;
+            group.interactable = visible;
+            group.blocksRaycasts = visible;
+            group.gameObject.SetActive(visible);
+        }
+    }
 
     // =========================================================
     // Update Tagged Objects

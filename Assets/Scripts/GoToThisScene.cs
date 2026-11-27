@@ -223,6 +223,7 @@ public class GoToThisScene : MonoBehaviour
             if (isFinalDay)
             {
                 // 인간화된 경우
+                PlayerStatus.Instance.ActivateHumanFormIfComplete();
                 if (PlayerStatus.Instance.isHuman)
                 {
                     Debug.Log(

@@ -115,6 +115,7 @@ public class Monologue : MonoBehaviour
             if (goToThisScene != null)
             {
                 goToThisScene.nextSceneButton();
+                enabled = false;
             }
         }
     }

@@ -656,13 +656,13 @@ public class InspectionGameManager9 : MonoBehaviour
             {
                 case 0:
                     currentAnswer = boxMatchManager.CreatePracticeBox("tape_close_2");
-                    PracticeHint("드래그로 돌려 보세요. 검은 띠가 파란 봉인 위에 있고 봉인이 온전하면 [1] 미개봉입니다.",
-                        "Drag to rotate. The black strip crosses over the intact blue seal. Press [1] for Unopened.");
+                    PracticeHint("상자를 돌려 보세요. 온전한 파란 봉인 위에 검은 띠가 있어요.\n[1] 키를 누르거나 ‘미개봉 처리’를 클릭하세요.",
+                        "Rotate the box. The black strip crosses over the intact blue seal.\nPress [1] or click Unopened.");
                     break;
                 case 1:
                     currentAnswer = boxMatchManager.CreatePracticeBox("tape_open_6");
-                    PracticeHint("대각선 검은 띠를 따라가 보세요. 파란 봉인이 그 위를 덮으면 [2] 개봉입니다.",
-                        "Follow the diagonal black strip. If the blue seal covers it, press [2] to open.");
+                    PracticeHint("옆면을 돌려 보세요. 파란 봉인이 검은 띠를 덮고 있어요.\n[2] 키를 누르거나 ‘개봉’을 클릭하세요.",
+                        "Turn the box to see the blue seal over the black strip.\nPress [2] or click Opened.");
                     break;
                 default:
                     currentAnswer = boxMatchManager.CreatePracticeBox("tape_open_4");
@@ -733,8 +733,8 @@ public class InspectionGameManager9 : MonoBehaviour
         if (Practicing && currentAnswer != InspectionResult.Unopened)
         {
             if (PlayerStatus.Instance.PracticeSamplesCompleted == 1)
-                PracticeHint("대각선 검은 띠는 파란 봉인 양쪽에서만 보입니다. 이 상자는 [개봉]입니다.",
-                    "The diagonal black strip disappears under the blue seal. Choose Opened.");
+                PracticeHint("검은 띠가 파란 봉인 양쪽에서만 보여요.\n[2] 키를 누르거나 ‘개봉’을 클릭하세요.",
+                    "The black strip disappears under the blue seal.\nPress [2] or click Opened.");
             else
                 PracticeHint("상자를 돌려 보세요. 접합선을 벗어나 덧붙인 파란 테이프도 개봉 흔적입니다.",
                     "Turn the box. Extra blue tape away from the seam is also a sign of opening.");
@@ -755,8 +755,8 @@ public class InspectionGameManager9 : MonoBehaviour
 
         if (Practicing && currentAnswer == InspectionResult.Unopened)
         {
-            PracticeHint("봉인이 온전합니다. 상자를 열기 전에 접합선을 다시 확인하세요.",
-                "The seal is intact. Check the seam again before opening.");
+            PracticeHint("봉인이 온전해요. [1] 키를 누르거나 ‘미개봉 처리’를 클릭하세요.",
+                "The seal is intact. Press [1] or click Unopened.");
             return;
         }
 
@@ -811,8 +811,11 @@ public class InspectionGameManager9 : MonoBehaviour
             bool matching = PlayerStatus.Instance.PracticeSamplesCompleted == 1;
             currentAnswer = motorMatchManager.CreatePracticeMotor(matching);
             if (matching)
-                PracticeHint("모터를 뒤집어 보세요. 앞뒤 프로펠러 색이 같으면 A, 다르면 B입니다.",
-                    "Turn the motor over. Matching propeller colors mean A. Different colors mean B.");
+                PracticeHint("모터를 뒤집어 보세요. 앞뒤 색이 같으면 A, 다르면 B예요.\n등급의 번호 키를 누르거나 등급 버튼을 클릭하세요.",
+                    "Turn the motor over. Matching colors mean A, different colors mean B.\nPress the grade’s number key or click its button.");
+            else
+                PracticeHint("앞뒤 프로펠러를 비교해 등급을 골라 보세요.\n등급의 번호 키를 누르거나 등급 버튼을 클릭하세요.",
+                    "Compare the front and rear propellers.\nPress the grade’s number key or click its button.");
         }
         else
         {

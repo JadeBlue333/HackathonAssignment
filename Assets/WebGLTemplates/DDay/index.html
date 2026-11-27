@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>D-DAY</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; background: #090b0d; color: #eee; }
+    body { font: 15px system-ui, sans-serif; }
+    main { height: 100%; height: 100dvh; display: flex; flex-direction: column; }
+    #viewport { flex: 1; min-height: 0; container-type: size; display: grid; place-items: center; }
+    #stage { position: relative; width: min(100cqw, calc(100cqh * 16 / 9)); aspect-ratio: 16 / 9; background: #101316; }
+    canvas { display: block; width: 100%; height: 100%; outline: none; touch-action: none; }
+    #loading { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 12px; background: #101316; }
+    #loading[hidden], button[hidden] { display: none; }
+    progress { width: min(16rem, 65%); accent-color: #ff893f; }
+    footer { display: flex; justify-content: flex-end; padding: 3px max(12px, env(safe-area-inset-right)) max(3px, env(safe-area-inset-bottom)); }
+    button { background: transparent; border: 0; color: #cbd4d7; padding: 4px 9px; font: inherit; cursor: pointer; }
+    button:focus-visible { outline: 2px solid #ff893f; }
+    #viewport:fullscreen { width: 100%; height: 100%; background: #090b0d; }
+  </style>
+</head>
+<body>
+  <main>
+    <div id="viewport"><div id="stage">
+      <canvas id="unity-canvas" width="{{{ WIDTH }}}" height="{{{ HEIGHT }}}" tabindex="0" aria-label="D-DAY"></canvas>
+      <div id="loading" role="status"><span id="message">D-DAY 로딩 중…</span><progress max="1" value="0" aria-label="로딩"></progress></div>
+    </div></div>
+    <footer><button id="fullscreen" type="button">전체 화면</button></footer>
+  </main>
+  <script>
+    const canvas = document.getElementById("unity-canvas");
+    const loading = document.getElementById("loading");
+    const progress = loading.querySelector("progress");
+    let english;
+    const message = document.getElementById("message");
+    const fullscreen = document.getElementById("fullscreen");
+    function setLanguage(useEnglish) {
+      english = useEnglish;
+      document.documentElement.lang = english ? "en" : "ko";
+      message.textContent = english ? "Loading D-DAY…" : "D-DAY 로딩 중…";
+      progress.setAttribute("aria-label", english ? "Loading" : "로딩");
+      fullscreen.textContent = english ? "Full screen" : "전체 화면";
+    }
+    setLanguage(!navigator.language.toLowerCase().startsWith("ko"));
+    window.addEventListener("dday-language", event => setLanguage(event.detail));
+    fullscreen.hidden = !document.fullscreenEnabled;
+    fullscreen.onclick = async () => {
+      try {
+        await document.getElementById("viewport").requestFullscreen();
+        canvas.focus();
+      } catch {
+        fullscreen.textContent = english ? "Use your browser’s full screen option" : "브라우저 메뉴에서 전체 화면을 선택하세요";
+      }
+    };
+    const config = {
+      dataUrl: "Build/{{{ DATA_FILENAME }}}",
+      frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+#if USE_WASM
+      codeUrl: "Build/{{{ CODE_FILENAME }}}",
+#endif
+#if USE_THREADS
+      workerUrl: "Build/{{{ WORKER_FILENAME }}}",
+#endif
+#if SYMBOLS_FILENAME
+      symbolsUrl: "Build/{{{ SYMBOLS_FILENAME }}}",
+#endif
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+      productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+      productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
+    };
+    function showError(error) {
+      message.textContent = english ? "Couldn’t load D-DAY. Refresh to retry." : "D-DAY를 불러오지 못했습니다. 새로고침해 다시 시도하세요.";
+      progress.hidden = true;
+      console.error(error);
+    }
+    const loader = document.createElement("script");
+    loader.src = "Build/{{{ LOADER_FILENAME }}}";
+    loader.onerror = showError;
+    loader.onload = () => createUnityInstance(canvas, config, value => { progress.value = value; })
+      .then(() => { loading.hidden = true; canvas.focus(); }).catch(showError);
+    document.body.appendChild(loader);
+  </script>
+</body>
+</html>

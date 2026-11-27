@@ -151,6 +151,19 @@ public class PlayerStatus : MonoBehaviour
     private static bool nextGameIsExhibition;
     private static GameDifficulty nextDifficulty;
 
+    public static bool ExhibitionSessionActive => Instance != null ? Instance.IsExhibition : nextGameIsExhibition;
+
+    public static void EndExhibitionSession()
+    {
+        nextGameIsExhibition = false;
+        nextDifficulty = GameDifficulty.Normal;
+        if (Instance != null && Instance.IsExhibition)
+        {
+            Destroy(Instance.gameObject);
+            Instance = null;
+        }
+    }
+
     public static void PrepareNewGame(bool exhibition, GameDifficulty difficulty = GameDifficulty.Normal)
     {
         nextGameIsExhibition = exhibition;
@@ -1025,23 +1038,18 @@ public class PlayerStatus : MonoBehaviour
     // Day
     // =========================================================
 
+    public void ActivateHumanFormIfComplete()
+    {
+        if (isHuman || !HasAllHumanParts())
+            return;
+
+        isHuman = true;
+        Debug.Log("모든 인간 파츠를 보유했습니다. 인간 상태가 활성화됩니다.");
+    }
+
     public void NextDay()
     {
-        // =====================================================
-        // 인간 상태 활성화
-        // =====================================================
-
-        if (HasAllHumanParts())
-        {
-            isHuman = true;
-
-
-            Debug.Log(
-                "모든 인간 파츠를 보유했습니다. " +
-                "인간 상태가 활성화됩니다."
-            );
-        }
-
+        ActivateHumanFormIfComplete();
 
         // =====================================================
         // 기본 연료 10 소모
@@ -1419,27 +1427,14 @@ public class PlayerStatus : MonoBehaviour
             return false;
         }
 
-        // Player ID가 다를 경우에만 Ending 상태를 불러옵니다.
-        if (progressSnapshot.playerId != playerId)
-        {
-            // Endings
-            ending1Achieved =
-                progressSnapshot.ending1Achieved;
+        // 같은 플레이 기록에서는 이전 슬롯으로 돌아가도 발견한 엔딩을 유지합니다.
+        bool samePlayer = !string.IsNullOrEmpty(playerId) && playerId == progressSnapshot.playerId;
+        ending1Achieved = progressSnapshot.ending1Achieved || (samePlayer && ending1Achieved);
+        ending2Achieved = progressSnapshot.ending2Achieved || (samePlayer && ending2Achieved);
+        ending3Achieved = progressSnapshot.ending3Achieved || (samePlayer && ending3Achieved);
+        ending4Achieved = progressSnapshot.ending4Achieved || (samePlayer && ending4Achieved);
+        ending5Achieved = progressSnapshot.ending5Achieved || (samePlayer && ending5Achieved);
 
-            ending2Achieved =
-                progressSnapshot.ending2Achieved;
-
-            ending3Achieved =
-                progressSnapshot.ending3Achieved;
-
-            ending4Achieved =
-                progressSnapshot.ending4Achieved;
-
-            ending5Achieved =
-                progressSnapshot.ending5Achieved;
-        }
-
-        // Player ID
         playerId =
             progressSnapshot.playerId;
 

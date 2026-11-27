@@ -1135,7 +1135,7 @@ PrefabInstance:
       propertyPath: m_text
       value: "Begin today\u2019s work as a defect inspection robot.\nRotate the returned
         product with the mouse\nor arrow keys to check its condition.\nYou can adjust
-        the sensitivity in the Settings menu [ESC].\n\nFirst, determine whether the
+        the sensitivity in the Settings menu [O].\n\nFirst, determine whether the
         box has been opened.\nFor opened products, open the box\nand inspect the
         motor inside."
       objectReference: {fileID: 0}
@@ -1658,7 +1658,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7597982666548747465, guid: 8ae6ad3614f9d284690b7ccab06fdd24, type: 3}
       propertyPath: hintMessage
-      value: '[ESC] Adjust object rotation sensitivity
+      value: '[O] Adjust object rotation sensitivity
 
         in Settings.'
       objectReference: {fileID: 0}

@@ -145,7 +145,7 @@ public class MainUI : MonoBehaviour
     [SerializeField]
     private Button manualButton;
 
-    [Tooltip("ESC 키로 실행할 환경설정 버튼")]
+    [Tooltip("환경설정 버튼")]
     [SerializeField]
     private Button settingsButton;
 
@@ -464,13 +464,14 @@ public class MainUI : MonoBehaviour
 
 
         // =====================================================
-        // ESC = 환경설정
+        // O opens settings without leaving browser fullscreen.
         // =====================================================
 
-        if (
-            Keyboard.current.escapeKey
-                .wasPressedThisFrame
-        )
+        bool toggleSettings = Keyboard.current.oKey.wasPressedThisFrame;
+#if !UNITY_WEBGL || UNITY_EDITOR
+        toggleSettings |= Keyboard.current.escapeKey.wasPressedThisFrame;
+#endif
+        if (toggleSettings)
         {
             if (settingsPanel != null)
             {
