@@ -486,7 +486,16 @@ public class BoxMatchManager : MonoBehaviour
         return SpawnBox(openedTape, false);
     }
 
-    private InspectionResult SpawnBox(bool openedTape, bool damagedBox)
+    public InspectionResult CreatePracticeBox(string tapeName)
+    {
+        GameObject tape = Resources.Load<GameObject>($"{tapesResourcePath}/{tapeName}");
+        if (tape == null)
+            throw new System.InvalidOperationException($"Missing practice tape: {tapeName}");
+
+        return SpawnBox(openTapes.Contains(tape), false, tape);
+    }
+
+    private InspectionResult SpawnBox(bool openedTape, bool damagedBox, GameObject practiceTape = null)
     {
         RemoveCurrentMatch();
         currentBoxNumber++;
@@ -507,7 +516,7 @@ public class BoxMatchManager : MonoBehaviour
                 GetRandomPrefab(normalBoxes);
 
             selectedTapePrefab =
-                GetRandomPrefab(openTapes);
+                practiceTape ?? GetRandomPrefab(openTapes);
 
             answer =
                 InspectionResult.Opened;
@@ -547,7 +556,7 @@ public class BoxMatchManager : MonoBehaviour
                 GetRandomPrefab(normalBoxes);
 
             selectedTapePrefab =
-                GetRandomPrefab(closeTapes);
+                practiceTape ?? GetRandomPrefab(closeTapes);
 
             answer =
                 InspectionResult.Unopened;

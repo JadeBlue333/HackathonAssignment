@@ -649,18 +649,20 @@ public class InspectionGameManager9 : MonoBehaviour
         if (Practicing)
         {
             int sample = PlayerStatus.Instance.PracticeSamplesCompleted;
-            currentAnswer = boxMatchManager.CreatePracticeBox(openedTape: sample > 0);
             switch (sample)
             {
                 case 0:
-                    PracticeHint("드래그해서 상자의 윗면을 보세요. 봉인이 온전하면 [미개봉]입니다.",
-                        "Drag to inspect the top. If the seal is intact, choose Unopened.");
+                    currentAnswer = boxMatchManager.CreatePracticeBox("tape_close_2");
+                    PracticeHint("검은 띠가 파란 봉인 위를 지나갑니다. 봉인이 온전한 이 상자는 [미개봉]입니다.",
+                        "The black strip crosses over the blue seal. The seal is intact. Choose Unopened.");
                     break;
                 case 1:
-                    PracticeHint("상자를 돌려 옆면도 보세요. 파란 테이프가 검은 테이프를 덮었으면 [개봉]입니다.",
-                        "Check the sides too. If blue tape covers black tape, choose Opened.");
+                    currentAnswer = boxMatchManager.CreatePracticeBox("tape_open_6");
+                    PracticeHint("상자를 돌려 대각선 검은 띠를 따라가 보세요. 파란 봉인이 그 위를 덮으면 [개봉]입니다.",
+                        "Follow the diagonal black strip. Where the blue seal covers it, choose Opened.");
                     break;
                 default:
+                    currentAnswer = boxMatchManager.CreatePracticeBox("tape_open_4");
                     PracticeHint("이번 반품은 직접 검수해 보세요.", "Inspect this return on your own.");
                     break;
             }
@@ -727,8 +729,12 @@ public class InspectionGameManager9 : MonoBehaviour
 
         if (Practicing && currentAnswer != InspectionResult.Unopened)
         {
-            PracticeHint("옆면까지 살펴보세요. 파란 테이프가 검은 테이프를 덮었거나 여러 겹이면 [개봉]입니다.",
-                "Check the sides. Blue tape over black tape or extra layers of blue tape mean Opened.");
+            if (PlayerStatus.Instance.PracticeSamplesCompleted == 1)
+                PracticeHint("대각선 검은 띠는 파란 봉인 양쪽에서만 보입니다. 이 상자는 [개봉]입니다.",
+                    "The diagonal black strip disappears under the blue seal. Choose Opened.");
+            else
+                PracticeHint("상자를 돌려 보세요. 접합선을 벗어나 덧붙인 파란 테이프도 개봉 흔적입니다.",
+                    "Turn the box. Extra blue tape away from the seam is also a sign of opening.");
             return;
         }
 
