@@ -36,13 +36,6 @@ public class SaveManager : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
-
-        // 에디터에서 플레이 모드 종료 시 PlayerPrefs 초기화
-        // 유지하고 싶으면 이 부분 주석처리!
-#if UNITY_EDITOR
-        PlayerPrefs.DeleteAll();
-        PlayerPrefs.Save();
-#endif
     }
 
 
