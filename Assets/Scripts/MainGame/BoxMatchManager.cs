@@ -481,18 +481,18 @@ public class BoxMatchManager : MonoBehaviour
         return SpawnBox(openedTape, damagedBox);
     }
 
-    public InspectionResult CreatePracticeBox(bool openedTape)
+    public InspectionResult CreatePracticeBox(bool openedTape, bool damagedBox = false)
     {
-        return SpawnBox(openedTape, false);
+        return SpawnBox(openedTape, damagedBox);
     }
 
-    public InspectionResult CreatePracticeBox(string tapeName)
+    public InspectionResult CreatePracticeBox(string tapeName, bool damagedBox = false)
     {
         GameObject tape = Resources.Load<GameObject>($"{tapesResourcePath}/{tapeName}");
         if (tape == null)
             throw new System.InvalidOperationException($"Missing practice tape: {tapeName}");
 
-        return SpawnBox(openTapes.Contains(tape), false, tape);
+        return SpawnBox(openTapes.Contains(tape), damagedBox, tape);
     }
 
     private InspectionResult SpawnBox(bool openedTape, bool damagedBox, GameObject practiceTape = null)
@@ -500,70 +500,11 @@ public class BoxMatchManager : MonoBehaviour
         RemoveCurrentMatch();
         currentBoxNumber++;
 
-        GameObject selectedBoxPrefab;
-        GameObject selectedTapePrefab;
-
-        InspectionResult answer;
-
-
-        // =====================================================
-        // Open Tape
-        // =====================================================
-
-        if (openedTape)
-        {
-            selectedBoxPrefab =
-                GetRandomPrefab(normalBoxes);
-
-            selectedTapePrefab =
-                practiceTape ?? GetRandomPrefab(openTapes);
-
-            answer =
-                InspectionResult.Opened;
-
-            CurrentBoxDamaged = false;
-            CurrentTapeOpened = true;
-        }
-
-
-        // =====================================================
-        // Damage Box
-        // =====================================================
-
-        else if (damagedBox)
-        {
-            selectedBoxPrefab =
-                GetRandomPrefab(demageBoxes);
-
-            selectedTapePrefab =
-                GetRandomPrefab(closeTapes);
-
-            answer =
-                InspectionResult.Opened;
-
-            CurrentBoxDamaged = true;
-            CurrentTapeOpened = false;
-        }
-
-
-        // =====================================================
-        // 정상 미개봉
-        // =====================================================
-
-        else
-        {
-            selectedBoxPrefab =
-                GetRandomPrefab(normalBoxes);
-
-            selectedTapePrefab =
-                practiceTape ?? GetRandomPrefab(closeTapes);
-
-            answer =
-                InspectionResult.Unopened;
-
-            CurrentBoxDamaged = false;
-            CurrentTapeOpened = false;
-        }
+        var selectedBoxPrefab = GetRandomPrefab(damagedBox ? demageBoxes : normalBoxes);
+        var selectedTapePrefab = practiceTape ?? GetRandomPrefab(openedTape ? openTapes : closeTapes);
+        CurrentBoxDamaged = damagedBox;
+        CurrentTapeOpened = openedTape;
+        InspectionResult answer = damagedBox || openedTape ? InspectionResult.Opened : InspectionResult.Unopened;
 
 
         // =====================================================

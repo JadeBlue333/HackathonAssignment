@@ -1,21 +1,33 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
-using System.Threading.Tasks;
 
 public class AutoCloseButton : MonoBehaviour
 {
     [SerializeField] private Button closeButton;
+    [SerializeField] private Button returnButton;
     [SerializeField] private float closeDelay = 4f;
 
-    public async void StartAutoClose()
+    private Coroutine pendingClose;
+
+    public void StartAutoClose()
     {
-        int delayMilliseconds = Mathf.RoundToInt(closeDelay * 1000f);
+        if (closeButton == null || !closeButton.isActiveAndEnabled)
+            return;
 
-        await Task.Delay(delayMilliseconds);
+        if (pendingClose != null)
+            closeButton.StopCoroutine(pendingClose);
 
-        if (closeButton != null)
-        {
-            closeButton.onClick.Invoke();
-        }
+        // Closing the result manually also cancels the timer hosted on its button.
+        pendingClose = closeButton.StartCoroutine(CloseAfterDelay());
+    }
+
+    private IEnumerator CloseAfterDelay()
+    {
+        yield return new WaitForSeconds(closeDelay);
+        pendingClose = null;
+        closeButton.onClick.Invoke();
+        if (returnButton != null && returnButton.isActiveAndEnabled)
+            returnButton.onClick.Invoke();
     }
 }

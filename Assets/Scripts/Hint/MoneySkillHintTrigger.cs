@@ -30,7 +30,7 @@ public class MoneySkillHintTrigger : MonoBehaviour
     [TextArea(2, 5)]
     [SerializeField]
     private string hintMessageKR =
-        "[TAB] 기술 강화 / 도구 보기에서\n능력을 강화할 수 있습니다.";
+        "키보드 [TAB] 또는 우측 상단\n‘기술 강화 / 도구 보기’ 클릭.\n기술과 가격 확인 후 하단 중앙 ‘구매하기’ 클릭.";
 
 
     [Header("Message - English")]
@@ -38,7 +38,7 @@ public class MoneySkillHintTrigger : MonoBehaviour
     [TextArea(2, 5)]
     [SerializeField]
     private string hintMessageEN =
-        "You can upgrade your abilities in\n[TAB] Upgrade Skills / Tools.";
+        "Press [TAB] or click Upgrade / Tools\nat top right. Select a skill, then click\nPURCHASE at the bottom center.";
 
 
     // =========================================================

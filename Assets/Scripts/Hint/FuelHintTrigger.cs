@@ -20,7 +20,7 @@ public class FuelHintTrigger : MonoBehaviour
     [TextArea(2, 5)]
     [SerializeField]
     private string hintMessageKR =
-        "임무는 [P] 업무 종료하기 (우측 상단)를 통해\n언제든 종료할 수 있습니다.";
+        "연료가 부족하면 일찍 퇴근할 수 있어요.\n키보드 [P]를 누르거나 우측 상단 ‘업무 종료하기’를 클릭하세요.";
 
 
     [Header("Message - English")]
@@ -28,7 +28,7 @@ public class FuelHintTrigger : MonoBehaviour
     [TextArea(2, 5)]
     [SerializeField]
     private string hintMessageEN =
-        "You can end today's work at any time\nvia [P] End Work (top right).";
+        "Low fuel? Finish your shift early.\nPress [P] or click End Work at top right.";
 
 
     // =========================================================

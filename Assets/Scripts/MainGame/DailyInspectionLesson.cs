@@ -26,8 +26,8 @@ public class DailyInspectionLesson : MonoBehaviour
 
     public void RemindToOpen()
     {
-        Show("대각선 검은 띠 위에 파란 봉인이 붙어 있습니다. 상자를 열어 보세요.",
-            "The blue seal covers the diagonal black strip. Open the box to inspect the motor.");
+        ShowMessage("파란 봉인이 대각선 검은 띠를 덮고 있어요. 상자를 열어 모터를 확인하세요.\n" + InspectionControls.OpenedKr,
+            "The blue seal covers the diagonal black strip. Open the box to inspect the motor.\n" + InspectionControls.OpenedEn);
     }
 
     public bool OfferRetry()
@@ -77,8 +77,8 @@ public class DailyInspectionLesson : MonoBehaviour
                 break;
             case Topic.SealedBox:
                 if (retry)
-                    Show("검은 띠가 파란 봉인 위에 있고 상자도 온전합니다. [미개봉]으로 처리하세요.",
-                        "The black strip is on top of the intact seal. Choose Unopened.");
+                    Show("검은 띠가 파란 봉인 위에 있고 상자도 온전합니다.",
+                        "The black strip is on top of the intact seal.");
                 else
                     Show("상자를 열기 전에 옆면까지 돌려 봉인이 온전한지 확인하세요.",
                         "Before opening the box, turn it and check that the seal is intact.");
@@ -87,6 +87,13 @@ public class DailyInspectionLesson : MonoBehaviour
     }
 
     private void Show(string korean, string english)
+    {
+        bool box = Subject == Topic.SealedBox;
+        ShowMessage(korean + "\n" + (box ? InspectionControls.UnopenedKr : InspectionControls.GradeKr),
+            english + "\n" + (box ? InspectionControls.UnopenedEn : InspectionControls.GradeEn));
+    }
+
+    private void ShowMessage(string korean, string english)
     {
         bool en = LanguageManager.Instance != null && LanguageManager.Instance.isEnglish;
         string heading = en ? "INSPECTION UPDATE" : "검수 지침 갱신";

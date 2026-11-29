@@ -869,7 +869,10 @@ public class InspectionGameManager8 : MonoBehaviour
             message = english ? "Discard the motor if either propeller is missing."
                 : "앞뒤 프로펠러 중 하나라도 없으면 폐기하십시오.";
 
-        discardLessonPrompt.text = $"<size=80%><color=#FF9559>{heading}</color></size>\n{message}";
+        string action = english
+            ? "Press [4] on the keyboard or click Discard at the far right of the bottom row."
+            : "키보드 [4]를 누르거나 하단 판정 줄 맨 오른쪽 ‘폐기’를 클릭하세요.";
+        discardLessonPrompt.text = $"<size=80%><color=#FF9559>{heading}</color></size>\n{message}\n{action}";
         SetDiscardPromptVisible(true);
     }
 

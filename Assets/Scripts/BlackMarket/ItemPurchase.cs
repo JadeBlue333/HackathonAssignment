@@ -234,9 +234,7 @@ public class ShopPurchaseController : MonoBehaviour
 
             if (moneyItems[index].button != null)
             {
-                moneyItems[index].button.onClick.AddListener(
-                    () => PurchaseMoneyItem(index)
-                );
+                BindPurchase(moneyItems[index].button, () => TryPurchaseMoneyItem(index));
             }
         }
 
@@ -247,7 +245,7 @@ public class ShopPurchaseController : MonoBehaviour
 
         if (fuelItem != null && fuelItem.button != null)
         {
-            fuelItem.button.onClick.AddListener(PurchaseFuelItem);
+            BindPurchase(fuelItem.button, TryPurchaseFuelItem);
         }
     }
 
@@ -386,121 +384,77 @@ public class ShopPurchaseController : MonoBehaviour
     // 돈 아이템 구매
     // =========================================================
 
-    public void PurchaseMoneyItem(int index)
+    // Run the authored result and animation actions only after the transaction succeeds.
+    private static void BindPurchase(Button button, System.Func<bool> purchase)
     {
-        // 잘못된 인덱스 방지
-        if (index < 0 || index >= moneyItems.Count)
-            return;
+        var onSuccess = button.onClick;
+        button.onClick = new Button.ButtonClickedEvent();
+        button.onClick.AddListener(() =>
+        {
+            if (purchase())
+                onSuccess.Invoke();
+        });
+    }
 
-
-        // -----------------------------------------------------
-        // 인덱스 0번은 다른 스크립트에서 별도로 처리
-        // -----------------------------------------------------
-
+    private bool CanPurchaseMoneyItem(int index)
+    {
+        var player = PlayerStatus.Instance;
+        if (player == null || index < 0 || index >= moneyItems.Count)
+            return false;
         if (index == 0)
-        {
-            PlayPurchaseSfx();
-            return;
-        }
+            return player.money > 0; // The jackpot controller takes the full stake.
 
-
-        MoneyItem item = moneyItems[index];
-
-
-        // -----------------------------------------------------
-        // 돈이 부족하면 구매하지 않음
-        // -----------------------------------------------------
-
-        if (PlayerStatus.Instance.money < item.price)
-            return;
-
-
-        // -----------------------------------------------------
-        // 인간 파츠 구매 처리
-        // -----------------------------------------------------
-
-        if (index == 3)
-        {
-            // 인간 몸
-            PlayerStatus.Instance.ObtainHumanBody();
-        }
-        else if (index == 4)
-        {
-            // 인간 머리
-            PlayerStatus.Instance.ObtainHumanHead();
-        }
-        else if (index == 5)
-        {
-            // 인간 심장
-            PlayerStatus.Instance.ObtainHumanHeart();
-        }
-
-
-        // -----------------------------------------------------
-        // 돈 차감
-        // -----------------------------------------------------
-
-        PlayerStatus.Instance.SpendMoney(item.price);
-
-
-        // -----------------------------------------------------
-        // 구매 효과음
-        // -----------------------------------------------------
-
-        PlayPurchaseSfx();
+        bool owned = (index == 3 && player.humanBody)
+            || (index == 4 && player.humanHead)
+            || (index == 5 && player.humanHeart);
+        return !owned && player.money >= moneyItems[index].price;
     }
 
+    public void PurchaseMoneyItem(int index) => TryPurchaseMoneyItem(index);
 
-    // =========================================================
-    // 연료 아이템 처리
-    // =========================================================
-
-    public void PurchaseFuelItem()
+    private bool TryPurchaseMoneyItem(int index)
     {
-        if (fuelItem == null)
-            return;
+        if (!CanPurchaseMoneyItem(index))
+            return false;
 
+        var player = PlayerStatus.Instance;
+        if (index != 0 && !player.SpendMoney(moneyItems[index].price))
+            return false;
 
-        if (PlayerStatus.Instance == null)
-            return;
+        switch (index)
+        {
+            case 3: player.ObtainHumanBody(); break;
+            case 4: player.ObtainHumanHead(); break;
+            case 5: player.ObtainHumanHeart(); break;
+        }
 
-
-        // -----------------------------------------------------
-        // 연료가 부족하면 실행하지 않음
-        // -----------------------------------------------------
-
-        if (PlayerStatus.Instance.fuel <= fuelItem.fuelCost)
-            return;
-
-
-        // -----------------------------------------------------
-        // 연료 차감
-        // -----------------------------------------------------
-
-        PlayerStatus.Instance.AddFuel(-fuelItem.fuelCost);
-
-
-        // -----------------------------------------------------
-        // 연료를 크레딧으로 환전
-        // 1 연료 = 2 크레딧
-        // -----------------------------------------------------
-
-        PlayerStatus.Instance.AddMoney(
-            fuelItem.fuelCost * 2
-        );
-
-
-        // -----------------------------------------------------
-        // 구매 효과음
-        // -----------------------------------------------------
-
+        if (index >= 3)
+            OnMoneyItemHoverExit(index);
         PlayPurchaseSfx();
+        return true;
     }
 
+    private bool CanExchangeFuel()
+    {
+        return fuelItem != null && PlayerStatus.Instance != null
+            && PlayerStatus.Instance.fuel > fuelItem.fuelCost;
+    }
 
-    // =========================================================
-    // 돈 아이템 Hover Enter
-    // =========================================================
+    public void PurchaseFuelItem() => TryPurchaseFuelItem();
+
+    private bool TryPurchaseFuelItem()
+    {
+        if (!CanExchangeFuel())
+            return false;
+
+        var player = PlayerStatus.Instance;
+        player.AddFuel(-fuelItem.fuelCost);
+        player.AddMoney(fuelItem.fuelCost * 2);
+        if (fuelItem.canPurchaseNotice != null && fuelItem.canPurchaseNotice.activeSelf)
+            OnFuelItemHoverEnter();
+        PlayPurchaseSfx();
+        return true;
+    }
 
     private void OnMoneyItemHoverEnter(int index)
     {
@@ -515,76 +469,12 @@ public class ShopPurchaseController : MonoBehaviour
         MoneyItem item = moneyItems[index];
 
 
-        // -----------------------------------------------------
-        // 일단 안내문 전부 숨기기
-        // -----------------------------------------------------
-
+        bool available = CanPurchaseMoneyItem(index);
         if (item.canPurchaseNotice != null)
-        {
-            item.canPurchaseNotice.SetActive(false);
-        }
-
+            item.canPurchaseNotice.SetActive(available);
         if (item.cannotPurchaseNotice != null)
-        {
-            item.cannotPurchaseNotice.SetActive(false);
-        }
-
-
-        // -----------------------------------------------------
-        // 인덱스 0번 특별 처리
-        // 다른 스크립트에서 구매를 처리하므로
-        // 현재 돈이 있는지만 확인
-        // -----------------------------------------------------
-
-        if (index == 0)
-        {
-            if (PlayerStatus.Instance.money > 0)
-            {
-                // 구매 가능
-                if (item.canPurchaseNotice != null)
-                {
-                    item.canPurchaseNotice.SetActive(true);
-                }
-            }
-            else
-            {
-                // 구매 불가능
-                if (item.cannotPurchaseNotice != null)
-                {
-                    item.cannotPurchaseNotice.SetActive(true);
-                }
-            }
-
-            return;
-        }
-
-
-        // -----------------------------------------------------
-        // 인덱스 1~5 일반 구매
-        // -----------------------------------------------------
-
-        if (PlayerStatus.Instance.money >= item.price)
-        {
-            // 구매 가능
-            if (item.canPurchaseNotice != null)
-            {
-                item.canPurchaseNotice.SetActive(true);
-            }
-        }
-        else
-        {
-            // 구매 불가능
-            if (item.cannotPurchaseNotice != null)
-            {
-                item.cannotPurchaseNotice.SetActive(true);
-            }
-        }
+            item.cannotPurchaseNotice.SetActive(!available);
     }
-
-
-    // =========================================================
-    // 돈 아이템 Hover Exit
-    // =========================================================
 
     private void OnMoneyItemHoverExit(int index)
     {
@@ -640,7 +530,7 @@ public class ShopPurchaseController : MonoBehaviour
         // 연료 보유량 확인
         // -----------------------------------------------------
 
-        if (PlayerStatus.Instance.fuel >= fuelItem.fuelCost)
+        if (CanExchangeFuel())
         {
             // 가능
             if (fuelItem.canPurchaseNotice != null)

@@ -22,7 +22,7 @@ public class HumanPartHintTrigger : MonoBehaviour
     [TextArea(2, 5)]
     [SerializeField]
     private string hintMessageKR =
-        "미등록 부품이 보관함에 추가되었습니다.\n[TAB]에서 확인할 수 있습니다.";
+        "보관함에 미등록 부품이 들어왔어요.\n키보드 [TAB] 또는 우측 상단\n‘기술 강화 / 도구 보기’ 클릭";
 
 
     [Header("Message - English")]
@@ -30,7 +30,7 @@ public class HumanPartHintTrigger : MonoBehaviour
     [TextArea(2, 5)]
     [SerializeField]
     private string hintMessageEN =
-        "An unregistered part has been added to storage.\nYou can check it in [TAB].";
+        "New part in storage. Press [TAB]\nor click Upgrade / Tools at the top right.";
 
 
     // =========================================================

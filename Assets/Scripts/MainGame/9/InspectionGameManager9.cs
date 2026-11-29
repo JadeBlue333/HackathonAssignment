@@ -656,17 +656,18 @@ public class InspectionGameManager9 : MonoBehaviour
             {
                 case 0:
                     currentAnswer = boxMatchManager.CreatePracticeBox("tape_close_2");
-                    PracticeHint("상자를 돌려 보세요. 온전한 파란 봉인 위에 검은 띠가 있어요.\n[1] 키를 누르거나 ‘미개봉 처리’를 클릭하세요.",
-                        "Rotate the box. The black strip crosses over the intact blue seal.\nPress [1] or click Unopened.");
+                    PracticeHint("파란 테이프는 뚜껑 이음선을 따라 붙어요. 그 위의 검은 띠는 괜찮아요.\n" + InspectionControls.UnopenedKr,
+                        "Blue tape seals the lid seam. A black strip on top is fine.\n" + InspectionControls.UnopenedEn);
                     break;
                 case 1:
                     currentAnswer = boxMatchManager.CreatePracticeBox("tape_open_6");
-                    PracticeHint("옆면을 돌려 보세요. 파란 봉인이 검은 띠를 덮고 있어요.\n[2] 키를 누르거나 ‘개봉’을 클릭하세요.",
-                        "Turn the box to see the blue seal over the black strip.\nPress [2] or click Opened.");
+                    PracticeHint("상자를 돌려 옆면을 보세요. 파란 테이프가 검은 띠를 덮었으면 다시 봉인한 상자예요.\n" + InspectionControls.OpenedKr,
+                        "Turn the box. On the side, blue tape covers the black strip: the box was resealed.\n" + InspectionControls.OpenedEn);
                     break;
                 default:
-                    currentAnswer = boxMatchManager.CreatePracticeBox("tape_open_4");
-                    PracticeHint("이번에는 직접 검수해 보세요. 기준이 헷갈리면 [SPACE]로 매뉴얼을 여세요.", "Inspect this return on your own. Press [SPACE] to check the manual.");
+                    currentAnswer = boxMatchManager.CreatePracticeBox("tape_close_1", damagedBox: true);
+                    PracticeHint("얼룩도 박스 훼손에 해당해요. 봉인이 온전해도 훼손된 박스는 열어 보세요.\n" + InspectionControls.OpenedKr,
+                        "Stains count as box damage. Open a damaged box even if the seal is intact.\n" + InspectionControls.OpenedEn);
                     break;
             }
         }
@@ -733,11 +734,11 @@ public class InspectionGameManager9 : MonoBehaviour
         if (Practicing && currentAnswer != InspectionResult.Unopened)
         {
             if (PlayerStatus.Instance.PracticeSamplesCompleted == 1)
-                PracticeHint("검은 띠가 파란 봉인 양쪽에서만 보여요.\n[2] 키를 누르거나 ‘개봉’을 클릭하세요.",
-                    "The black strip disappears under the blue seal.\nPress [2] or click Opened.");
+                PracticeHint("테이프가 겹친 곳을 보세요. 파란 봉인 아래로 검은 띠가 들어가요.\n" + InspectionControls.OpenedKr,
+                    "Look at the overlap. The black strip goes under the blue seal.\n" + InspectionControls.OpenedEn);
             else
-                PracticeHint("상자를 돌려 보세요. 접합선을 벗어나 덧붙인 파란 테이프도 개봉 흔적입니다.",
-                    "Turn the box. Extra blue tape away from the seam is also a sign of opening.");
+                PracticeHint("박스를 돌려 겉면의 얼룩을 찾아보세요. 박스가 훼손됐으니 안쪽도 검수해야 해요.\n" + InspectionControls.OpenedKr,
+                    "Turn the box and find the stain. The packaging is damaged, so inspect the contents.\n" + InspectionControls.OpenedEn);
             return;
         }
 
@@ -755,8 +756,8 @@ public class InspectionGameManager9 : MonoBehaviour
 
         if (Practicing && currentAnswer == InspectionResult.Unopened)
         {
-            PracticeHint("봉인이 온전해요. [1] 키를 누르거나 ‘미개봉 처리’를 클릭하세요.",
-                "The seal is intact. Press [1] or click Unopened.");
+            PracticeHint("박스가 깨끗하고 검은 띠도 파란 봉인 위에 있어요.\n" + InspectionControls.UnopenedKr,
+                "The box is clean and the black strip lies on top of the blue seal.\n" + InspectionControls.UnopenedEn);
             return;
         }
 
@@ -811,11 +812,11 @@ public class InspectionGameManager9 : MonoBehaviour
             bool matching = PlayerStatus.Instance.PracticeSamplesCompleted == 1;
             currentAnswer = motorMatchManager.CreatePracticeMotor(matching);
             if (matching)
-                PracticeHint("모터를 뒤집어 보세요. 앞뒤 색이 다르면 불량 1개예요.\n불량 0개 A · 1개 B · 2개 이상 C. 번호 키나 등급 버튼으로 선택하세요.",
-                    "Flip the motor. Mismatched colors count as one defect.\n0 defects = A, 1 = B, 2+ = C. Press a number key or click a grade.");
+                PracticeHint("모터를 뒤집어 색을 비교하세요. 불량 0개는 A, 1개는 B, 2개 이상은 C예요.\n" + InspectionControls.GradeKr,
+                    "Flip the motor and compare colors. Grade by defects: 0 = A, 1 = B, 2+ = C.\n" + InspectionControls.GradeEn);
             else
-                PracticeHint("앞뒤 프로펠러를 비교해 등급을 골라 보세요.\n등급의 번호 키를 누르거나 등급 버튼을 클릭하세요.",
-                    "Compare the front and rear propellers.\nPress the grade’s number key or click its button.");
+                PracticeHint("앞뒤 색을 비교하세요. 키보드 [SPACE]를 누르거나 우측 상단 ‘메뉴얼 확인’을 클릭하세요.\n" + InspectionControls.GradeKr,
+                    "Compare both sides. Press [SPACE] or click View Manual at the top right.\n" + InspectionControls.GradeEn);
         }
         else
         {
@@ -875,8 +876,8 @@ public class InspectionGameManager9 : MonoBehaviour
 
         if (Practicing && answer != currentAnswer)
         {
-            PracticeHint("뒤쪽 프로펠러도 같은 색인가요? 모터를 뒤집어 다시 비교하세요.",
-                "Is the rear propeller the same color? Turn the motor over and compare again.");
+            PracticeHint("모터를 뒤집어 다시 보세요. 앞뒤 색이 다르면 불량 1개예요.\n" + InspectionControls.GradeKr,
+                "Flip the motor and compare again. Mismatched colors count as one defect.\n" + InspectionControls.GradeEn);
             return;
         }
 
@@ -899,7 +900,8 @@ public class InspectionGameManager9 : MonoBehaviour
                 SaveManager.Instance.SaveDailyCheckpoint();
 
             TimedPrompt("실제 근무 시작", "PAID SHIFT",
-                "다음 반품부터 수익과 연료가 정산됩니다.", "The next return earns pay and uses fuel.");
+                "검수로 크레타를 벌고 연료를 써요. 연료 회복과 근무 연장을 강화할 수 있어요.\n키보드 [TAB]을 누르거나 우측 상단 ‘기술 강화 / 도구 보기’를 클릭하세요.",
+                "Earn Creta and spend fuel. Upgrade fuel recovery or shift length.\nPress [TAB] on the keyboard or click Upgrade / Tools at the top right.");
         }
         GenerateQuestion();
     }
@@ -1259,8 +1261,8 @@ public class InspectionGameManager9 : MonoBehaviour
         if ((guidedShift || player.IsExhibition) && paidCount == 3)
         {
             TimedPrompt("첫 퇴근", "END OF SHIFT",
-                "계속 일하거나 [P]를 눌러 오늘 번 크레타와 연료를 정산하세요.",
-                "Keep working, or press [P] to review your pay and fuel.");
+                "계속 일해도 돼요. 오늘 번 크레타와 남은 연료를 정산하려면\n키보드 [P]를 누르거나 우측 상단 ‘업무 종료하기’를 클릭하세요.",
+                "Keep working, or check your pay and remaining fuel.\nPress [P] on the keyboard or click End Work at the top right.");
         }
 
         GenerateQuestion();

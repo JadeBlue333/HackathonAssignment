@@ -18,7 +18,7 @@ public class D9SensitivityHintTrigger : MonoBehaviour
     [TextArea(2, 5)]
     [SerializeField]
     private string hintMessageKR =
-        "[O] 설정 (좌측 상단 톱니바퀴)에서\n물체 회전 감도를 조절할 수 있습니다.";
+        "회전 감도는 설정에서 조절할 수 있어요.\n키보드 [O]를 누르거나 좌측 상단 톱니바퀴를 클릭하세요.";
 
 
     [Header("Message - English")]
@@ -26,7 +26,7 @@ public class D9SensitivityHintTrigger : MonoBehaviour
     [TextArea(2, 5)]
     [SerializeField]
     private string hintMessageEN =
-        "You can adjust object rotation sensitivity in\n[O] Settings (gear icon, top left).";
+        "Adjust rotation sensitivity in Settings.\nPress [O] or click the gear at the top left.";
 
 
     [Tooltip("D-9 시작 후 힌트가 나타나기까지의 시간")]

@@ -398,34 +398,34 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 210758996062742397, guid: 4e5f7f8034409dd4fb850d83d5cab9c1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 8
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 210758996062742397, guid: 4e5f7f8034409dd4fb850d83d5cab9c1, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[7].m_Mode
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[6].m_Mode
       value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 210758996062742397, guid: 4e5f7f8034409dd4fb850d83d5cab9c1, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[7].m_Target
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[6].m_Target
       value: 
       objectReference: {fileID: 239841241}
     - target: {fileID: 210758996062742397, guid: 4e5f7f8034409dd4fb850d83d5cab9c1, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[7].m_CallState
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[6].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 210758996062742397, guid: 4e5f7f8034409dd4fb850d83d5cab9c1, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[7].m_MethodName
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[6].m_MethodName
       value: SetObjectActive
       objectReference: {fileID: 0}
     - target: {fileID: 210758996062742397, guid: 4e5f7f8034409dd4fb850d83d5cab9c1, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[7].m_TargetAssemblyTypeName
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[6].m_TargetAssemblyTypeName
       value: SetActive, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 210758996062742397, guid: 4e5f7f8034409dd4fb850d83d5cab9c1, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[7].m_Arguments.m_BoolArgument
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[6].m_Arguments.m_BoolArgument
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 210758996062742397, guid: 4e5f7f8034409dd4fb850d83d5cab9c1, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[7].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[6].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 307643987003302223, guid: 4e5f7f8034409dd4fb850d83d5cab9c1, type: 3}
@@ -1229,7 +1229,7 @@ PrefabInstance:
       insertIndex: 2
       addedObject: {fileID: 1178608824}
     - targetCorrespondingSourceObject: {fileID: 4996310637999411083, guid: 4e5f7f8034409dd4fb850d83d5cab9c1, type: 3}
-      insertIndex: -1
+      insertIndex: 4
       addedObject: {fileID: 582016565}
     - targetCorrespondingSourceObject: {fileID: 4729966027411736749, guid: 4e5f7f8034409dd4fb850d83d5cab9c1, type: 3}
       insertIndex: 4

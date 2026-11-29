@@ -678,7 +678,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BlackMarketTransition
   goToThisScene: {fileID: 1746596813}
   animator: {fileID: 919573245}
-  animationStateName: Knock
+  animationStateName: Base Layer.blackMarketStart
   audioSource: {fileID: 1140698141}
   knockSound: {fileID: 8300000, guid: a9e31aa85a715ce4ea2f6da5069c7be9, type: 3}
   doorOpenSound: {fileID: 8300000, guid: 251e49049943bce40846e00e1302740d, type: 3}

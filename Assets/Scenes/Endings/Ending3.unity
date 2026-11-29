@@ -13944,9 +13944,73 @@ PrefabInstance:
       propertyPath: 'introTexts.Array.data[9]'
       value: "<\uC5D4\uB529 3/4 \u2014 \uC138 \uBC88\uC9F8 \uC5D4\uB529: \uC544\uC774\uB7EC\uB2C8>"
       objectReference: {fileID: 0}
+    - target: {fileID: 9013544992928100265, guid: a761002cc3baef241a528a728e2c6237, type: 3}
+      propertyPath: m_Color.r
+      value: 0.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 9013544992928100265, guid: a761002cc3baef241a528a728e2c6237, type: 3}
+      propertyPath: m_Color.g
+      value: 0.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 9013544992928100265, guid: a761002cc3baef241a528a728e2c6237, type: 3}
+      propertyPath: m_Color.b
+      value: 0.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 9013544992928100265, guid: a761002cc3baef241a528a728e2c6237, type: 3}
+      propertyPath: m_PreserveAspect
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9013544992928100265, guid: a761002cc3baef241a528a728e2c6237, type: 3}
+      propertyPath: m_RaycastTarget
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9013544992928100265, guid: a761002cc3baef241a528a728e2c6237, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 04e34a027ae8924438150d632773982c, type: 3}
+    - target: {fileID: 4959587525460796728, guid: a761002cc3baef241a528a728e2c6237, type: 3}
+      propertyPath: m_Color.r
+      value: 0.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 4959587525460796728, guid: a761002cc3baef241a528a728e2c6237, type: 3}
+      propertyPath: m_Color.g
+      value: 0.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 4959587525460796728, guid: a761002cc3baef241a528a728e2c6237, type: 3}
+      propertyPath: m_Color.b
+      value: 0.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 4959587525460796728, guid: a761002cc3baef241a528a728e2c6237, type: 3}
+      propertyPath: m_PreserveAspect
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4959587525460796728, guid: a761002cc3baef241a528a728e2c6237, type: 3}
+      propertyPath: m_RaycastTarget
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4959587525460796728, guid: a761002cc3baef241a528a728e2c6237, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 04e34a027ae8924438150d632773982c, type: 3}
     - target: {fileID: 4981826221709989368, guid: a761002cc3baef241a528a728e2c6237, type: 3}
       propertyPath: m_Name
       value: EndingTemplate
+      objectReference: {fileID: 0}
+    - target: {fileID: 5864959247801992518, guid: a761002cc3baef241a528a728e2c6237, type: 3}
+      propertyPath: m_ClearFlags
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5864959247801992518, guid: a761002cc3baef241a528a728e2c6237, type: 3}
+      propertyPath: m_BackGroundColor.r
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5864959247801992518, guid: a761002cc3baef241a528a728e2c6237, type: 3}
+      propertyPath: m_BackGroundColor.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5864959247801992518, guid: a761002cc3baef241a528a728e2c6237, type: 3}
+      propertyPath: m_BackGroundColor.b
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4981826221709989368, guid: a761002cc3baef241a528a728e2c6237, type: 3}
       propertyPath: m_IsActive
