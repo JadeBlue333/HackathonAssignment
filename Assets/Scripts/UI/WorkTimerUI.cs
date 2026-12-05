@@ -105,7 +105,7 @@ public class WorkTimerUI : MonoBehaviour
 
     private void Update()
     {
-        if (!isRunning || ChatController.PausesShiftClock || (PlayerStatus.Instance != null && PlayerStatus.Instance.NeedsFirstShiftTraining))
+        if (!isRunning || (PlayerStatus.Instance != null && PlayerStatus.Instance.NeedsFirstShiftTraining))
             return;
 
 

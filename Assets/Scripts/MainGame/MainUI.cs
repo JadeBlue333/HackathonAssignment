@@ -196,7 +196,6 @@ public class MainUI : MonoBehaviour
 
     private float elapsedTime;
 
-    private InspectionGameManager9 exhibitionFirstShift;
     private float randomEventTime;
 
     private bool randomEventTriggered = false;
@@ -223,8 +222,6 @@ public class MainUI : MonoBehaviour
         // =====================================================
 
         CacheTimePauseObjects();
-        if (player != null && player.IsExhibition && player.currentDay == 9)
-            exhibitionFirstShift = FindFirstObjectByType<InspectionGameManager9>();
 
 
         // =====================================================
@@ -322,7 +319,7 @@ public class MainUI : MonoBehaviour
         // PauseUI가 없을 때만 시간 진행
         // =====================================================
 
-        if (!player.NeedsFirstShiftTraining && !ChatController.PausesShiftClock && !IsTimePausedByUI())
+        if (!player.NeedsFirstShiftTraining && !IsTimePausedByUI())
         {
             UpdateClock(
                 true
@@ -714,7 +711,7 @@ public class MainUI : MonoBehaviour
 
         if (
             !randomEventTriggered &&
-            (exhibitionFirstShift != null ? exhibitionFirstShift.FirstPaidResultShown : currentHour >= randomEventTime)
+            currentHour >= randomEventTime
         )
         {
             randomEventTriggered =

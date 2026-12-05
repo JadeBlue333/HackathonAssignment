@@ -158,9 +158,6 @@ public class InspectionGameManager9 : MonoBehaviour
     private string currentWrongReason = "";
 
     private Coroutine wrongReasonCoroutine;
-    public bool FirstPaidResultShown => PlayerStatus.Instance != null
-        && PlayerStatus.Instance.successNumber + PlayerStatus.Instance.mistakeNumber > 0
-        && wrongReasonCoroutine == null;
 
 
     // =========================================================
@@ -666,8 +663,8 @@ public class InspectionGameManager9 : MonoBehaviour
                     break;
                 default:
                     currentAnswer = boxMatchManager.CreatePracticeBox("tape_close_1", damagedBox: true);
-                    PracticeHint("얼룩도 박스 훼손에 해당해요. 봉인이 온전해도 훼손된 박스는 열어 보세요.\n" + InspectionControls.OpenedKr,
-                        "Stains count as box damage. Open a damaged box even if the seal is intact.\n" + InspectionControls.OpenedEn);
+                    PracticeHint("구겨진 모서리를 보세요. 구김이나 얼룩이 있으면 봉인이 온전해도 개봉해요.\n" + InspectionControls.OpenedKr,
+                        "Look at the crushed corner. Dents or stains mean open the box, even with an intact seal.\n" + InspectionControls.OpenedEn);
                     break;
             }
         }
@@ -737,8 +734,8 @@ public class InspectionGameManager9 : MonoBehaviour
                 PracticeHint("테이프가 겹친 곳을 보세요. 파란 봉인 아래로 검은 띠가 들어가요.\n" + InspectionControls.OpenedKr,
                     "Look at the overlap. The black strip goes under the blue seal.\n" + InspectionControls.OpenedEn);
             else
-                PracticeHint("박스를 돌려 겉면의 얼룩을 찾아보세요. 박스가 훼손됐으니 안쪽도 검수해야 해요.\n" + InspectionControls.OpenedKr,
-                    "Turn the box and find the stain. The packaging is damaged, so inspect the contents.\n" + InspectionControls.OpenedEn);
+                PracticeHint("박스를 돌려 모서리를 보세요. 한쪽이 안으로 눌려 있어요. 열어서 내부도 검수하세요.\n" + InspectionControls.OpenedKr,
+                    "Turn the box and find the dented corner. Open it to inspect the contents.\n" + InspectionControls.OpenedEn);
             return;
         }
 
@@ -1251,14 +1248,7 @@ public class InspectionGameManager9 : MonoBehaviour
 
         var player = PlayerStatus.Instance;
         int paidCount = player.successNumber + player.mistakeNumber;
-        if (player.IsExhibition && paidCount == 1 && promptTimeout != null)
-        {
-            StopCoroutine(promptTimeout);
-            promptTimeout = null;
-            SetPromptVisible(false);
-        }
-
-        if ((guidedShift || player.IsExhibition) && paidCount == 3)
+        if (guidedShift && paidCount == 3)
         {
             TimedPrompt("첫 퇴근", "END OF SHIFT",
                 "계속 일해도 돼요. 오늘 번 크레타와 남은 연료를 정산하려면\n키보드 [P]를 누르거나 우측 상단 ‘업무 종료하기’를 클릭하세요.",

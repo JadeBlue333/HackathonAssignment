@@ -84,9 +84,7 @@ public class SkillNodeUI : MonoBehaviour
 
     public string Description => description;
 
-    public int Price => Application.isPlaying && PlayerStatus.Instance != null
-        ? PlayerStatus.Instance.SkillPrice(price)
-        : price;
+    public int Price => price;
 
 
     // =========================================================

@@ -8,7 +8,6 @@ public class NewGameButton : MonoBehaviour
     [SerializeField] private NewGameModePicker modePickerPrefab;
 
     private NewGameModePicker picker;
-    private bool exhibition;
     private GameDifficulty difficulty;
     private bool starting;
 
@@ -21,17 +20,16 @@ public class NewGameButton : MonoBehaviour
 
         if (modePickerPrefab == null)
         {
-            SelectMode(false, GameDifficulty.Normal);
+            SelectDifficulty(GameDifficulty.Normal);
             return;
         }
 
         picker = Instantiate(modePickerPrefab, resetConfirmPanel.transform.parent);
-        picker.Show(SelectMode);
+        picker.Show(SelectDifficulty);
     }
 
-    private void SelectMode(bool selectedExhibition, GameDifficulty selectedDifficulty)
+    private void SelectDifficulty(GameDifficulty selectedDifficulty)
     {
-        exhibition = selectedExhibition;
         difficulty = selectedDifficulty;
         if (CanContinue)
             resetConfirmPanel.SetActive(true);
@@ -45,7 +43,7 @@ public class NewGameButton : MonoBehaviour
             return;
 
         starting = true;
-        PlayerStatus.PrepareNewGame(exhibition, difficulty);
+        PlayerStatus.PrepareNewGame(difficulty);
         if (PlayerStatus.Instance != null)
             Destroy(PlayerStatus.Instance.gameObject);
 

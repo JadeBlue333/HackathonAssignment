@@ -19,9 +19,6 @@ public class ChatController : MonoBehaviour
     private GameObject image2;
 
 
-    public static bool PausesShiftClock => PlayerStatus.Instance != null && PlayerStatus.Instance.IsExhibition
-        && Instance != null && Instance.chatPopUp != null && Instance.chatPopUp.activeInHierarchy;
-
     private bool unlocked = false;
 
     private bool firstChatOpened = false;

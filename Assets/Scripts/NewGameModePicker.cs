@@ -5,115 +5,52 @@ using UnityEngine.UI;
 
 public class NewGameModePicker : MonoBehaviour
 {
+    [Serializable]
+    private class Card
+    {
+        public Button button;
+        public TMP_Text title;
+        public TMP_Text description;
+        public TMP_Text rules;
+    }
+
     [SerializeField] private TMP_Text heading;
-    [SerializeField] private Button exhibition;
-    [SerializeField] private Button standard;
-    [SerializeField] private Button back;
-
     [SerializeField] private TMP_Text menuPath;
-    [SerializeField] private Image stepTwo;
-    [SerializeField] private TMP_Text firstTitle;
-    [SerializeField] private TMP_Text secondTitle;
-    [SerializeField] private TMP_Text firstDescription;
-    [SerializeField] private TMP_Text secondDescription;
-    [SerializeField] private TMP_Text firstRules;
-    [SerializeField] private TMP_Text secondRules;
-    [SerializeField] private Image firstIcon;
-    [SerializeField] private Sprite clockSymbol;
-    [SerializeField] private Sprite parcelSymbol;
+    [SerializeField] private Button back;
+    [SerializeField] private Card easy;
+    [SerializeField] private Card normal;
+    [SerializeField] private Card hard;
 
-    private Action<bool, GameDifficulty> onStart;
-    private bool english;
-    private bool choosingDifficulty;
-    private bool exhibitionMode = true;
-
-    public void Show(Action<bool, GameDifficulty> select)
+    public void Show(Action<GameDifficulty> select)
     {
-        onStart = select;
-        english = LanguageManager.Instance != null && LanguageManager.Instance.isEnglish;
-        exhibition.onClick.AddListener(() => Choose(true));
-        standard.onClick.AddListener(() => Choose(false));
-        back.onClick.AddListener(GoBack);
+        bool english = LanguageManager.Instance != null && LanguageManager.Instance.isEnglish;
+        heading.text = english ? "Select inspection unit" : "검수 로봇 배정";
+        menuPath.text = english ? "New game   /   Plutos Industries" : "새 게임   /   플루토스공업";
         back.GetComponentInChildren<TMP_Text>().text = english ? "Back" : "뒤로";
-        ShowModes();
-    }
+        back.onClick.AddListener(Close);
 
-    private void ShowModes()
-    {
-        choosingDifficulty = false;
-        heading.text = english ? "Select play mode" : "플레이 모드 선택";
-        ShowPath(null);
-        firstIcon.sprite = clockSymbol;
-        SetCard(firstTitle, firstDescription, firstRules,
-            english ? "Exhibition" : "전시 체험",
-            english ? "Get a feel for the game in a short session." : "짧은 시간에 게임을 체험하기 좋아요.",
-            ShiftLength(90));
-        SetCard(secondTitle, secondDescription, secondRules,
-            english ? "Standard" : "일반 플레이",
-            english ? "Take your time inspecting each return." : "반품을 차근차근 살피며 하루를 보내세요.",
-            ShiftLength(180));
-        (exhibitionMode ? exhibition : standard).Select();
-    }
+        SetCard(easy, GameDifficulty.Easy, "AT0805-G", english ? "Guided  /  Easy" : "지원형  /  쉬움",
+            english ? "For first-time players." : "처음 플레이하는 분께 추천해요.");
+        SetCard(normal, GameDifficulty.Normal, "AT0805-S", english ? "Standard  /  Normal" : "표준형  /  보통",
+            english ? "Balance work and fuel." : "검수와 연료를 함께 관리하세요.");
+        SetCard(hard, GameDifficulty.Hard, "AT0805-X", english ? "Precision  /  Hard" : "정밀형  /  어려움",
+            english ? "Errors cost more trust." : "실수하면 신뢰가 크게 떨어져요.");
+        easy.button.Select();
 
-    private void Choose(bool firstOption)
-    {
-        if (choosingDifficulty)
+        void SetCard(Card card, GameDifficulty difficulty, string model, string assignment, string description)
         {
-            Close();
-            onStart(exhibitionMode, firstOption ? GameDifficulty.Easy : GameDifficulty.Normal);
-            return;
+            var balance = PlayerStatus.BalanceFor(difficulty);
+            card.title.text = $"{model}\n<size=57%>{assignment}</size>";
+            card.description.text = description;
+            card.rules.text = english
+                ? $"Starting funds   {balance.startingCredits} C\nTrust per error   {balance.mistakePenalty}\nRefuel   {balance.refuelPrice} C"
+                : $"시작 자금   {balance.startingCredits} C\n오답 신뢰도   {balance.mistakePenalty}\n급유 비용   {balance.refuelPrice} C";
+            card.button.onClick.AddListener(() =>
+            {
+                Close();
+                select(difficulty);
+            });
         }
-
-        exhibitionMode = firstOption;
-        choosingDifficulty = true;
-        heading.text = english ? "Select difficulty" : "난이도 선택";
-        ShowPath(exhibitionMode ? (english ? "Exhibition" : "전시 체험") : (english ? "Standard" : "일반 플레이"));
-        firstIcon.sprite = parcelSymbol;
-        SetDifficultyLabel(firstTitle, firstDescription, firstRules, GameDifficulty.Easy, english ? "Easy" : "쉬움",
-            english ? "Recommended for first-time players" : "처음 플레이하는 분께 추천해요");
-        SetDifficultyLabel(secondTitle, secondDescription, secondRules, GameDifficulty.Normal, english ? "Normal" : "보통",
-            english ? "For experienced inspectors" : "검수에 익숙한 분께 추천해요");
-        exhibition.Select();
-    }
-
-    private void ShowPath(string mode)
-    {
-        string root = english ? "New game" : "새 게임";
-        menuPath.text = mode == null ? root : $"{root}   /   {mode}";
-        stepTwo.canvasRenderer.SetAlpha(mode == null ? 0.25f : 1f);
-    }
-
-    private string ShiftLength(int seconds)
-    {
-        return english ? $"<color=#C9D2D5>Base shift</color>    {seconds} sec"
-                       : $"<color=#C9D2D5>기본 근무</color>    {seconds}초";
-    }
-
-    private void SetDifficultyLabel(TMP_Text titleLabel, TMP_Text descriptionLabel, TMP_Text rulesLabel,
-        GameDifficulty difficulty, string title, string description)
-    {
-        int credits = PlayerStatus.StartingCreditsFor(difficulty);
-        int penalty = PlayerStatus.BaseMistakePenaltyFor(difficulty);
-        string rules = english
-            ? $"<color=#C9D2D5>Funds</color>  {credits} C      <color=#C9D2D5>Trust per error</color>  {penalty}"
-            : $"<color=#C9D2D5>시작 자금</color>  {credits} C      <color=#C9D2D5>오답 신뢰도</color>  {penalty}";
-        SetCard(titleLabel, descriptionLabel, rulesLabel, title, description, rules);
-    }
-
-    private static void SetCard(TMP_Text titleLabel, TMP_Text descriptionLabel, TMP_Text rulesLabel,
-        string title, string description, string rules)
-    {
-        titleLabel.text = title;
-        descriptionLabel.text = description;
-        rulesLabel.text = rules;
-    }
-
-    private void GoBack()
-    {
-        if (choosingDifficulty)
-            ShowModes();
-        else
-            Close();
     }
 
     private void Close()
