@@ -61,6 +61,8 @@ public class PlayerStatus : MonoBehaviour
         public int practiceSamplesCompleted;
         public int d8IntroMotorsInspected;
         public bool fuelLowHintShown;
+        public bool fuelWarningAcknowledged;
+        public bool trustWarningAcknowledged;
         public bool moneySkillHintShown;
         public bool humanPartHintShown;
         public bool comboHintShown;
@@ -221,6 +223,8 @@ public class PlayerStatus : MonoBehaviour
         D8IntroMotorsInspected = 0;
 
         fuelLowHintShown = false;
+        fuelWarningAcknowledged = false;
+        trustWarningAcknowledged = false;
 
         moneySkillHintShown = false;
 
@@ -486,6 +490,8 @@ public class PlayerStatus : MonoBehaviour
 
     [Tooltip("연료 부족 힌트를 이미 표시했는지 여부")]
     public bool fuelLowHintShown = false;
+    public bool fuelWarningAcknowledged;
+    public bool trustWarningAcknowledged;
 
     [Tooltip("기술 강화 힌트를 이미 표시했는지 여부")]
     public bool moneySkillHintShown = false;
@@ -1335,6 +1341,8 @@ public class PlayerStatus : MonoBehaviour
 
         progressSnapshot.fuelLowHintShown =
             fuelLowHintShown;
+        progressSnapshot.fuelWarningAcknowledged = fuelWarningAcknowledged;
+        progressSnapshot.trustWarningAcknowledged = trustWarningAcknowledged;
 
         progressSnapshot.moneySkillHintShown =
             moneySkillHintShown;
@@ -1512,6 +1520,8 @@ public class PlayerStatus : MonoBehaviour
 
         fuelLowHintShown =
             progressSnapshot.fuelLowHintShown;
+        fuelWarningAcknowledged = progressSnapshot.fuelWarningAcknowledged;
+        trustWarningAcknowledged = progressSnapshot.trustWarningAcknowledged;
 
         moneySkillHintShown =
             progressSnapshot.moneySkillHintShown;

@@ -80,7 +80,11 @@ public class BlackMarketTransition : MonoBehaviour
     private IEnumerator GreetPlayer(bool english)
     {
         var panel = Instantiate(greetingPrefab);
-        var caption = panel.GetComponentInChildren<TMP_Text>();
+        var layout = panel.transform.Find(english ? "Canvas_EN" : "Canvas_KR");
+        layout.gameObject.SetActive(true);
+        var caption = layout.Find("Line").GetComponent<TMP_Text>();
+        layout.Find("Name").GetComponent<TMP_Text>().text = english ? "Black market dealer" : "암상인";
+        layout.Find("Instruction").GetComponent<TMP_Text>().text = english ? "[SPACE] or click" : "[SPACE] 또는 클릭";
         // Settlement has already advanced the date when the merchant knocks.
         int day = PlayerStatus.Instance != null ? PlayerStatus.Instance.currentDay : 6;
         if (day == 6)
@@ -103,13 +107,23 @@ public class BlackMarketTransition : MonoBehaviour
 
         IEnumerator Say(string line)
         {
-            string speaker = english ? "BLACK MARKET DEALER" : "암상인";
-            string prompt = english ? "[SPACE] or click to continue" : "[SPACE] 또는 클릭으로 계속";
-            caption.text = $"<color=#FF9C56><size=72%>{speaker}</size></color>\n{line}\n<color=#78D9E2><size=63%>{prompt}</size></color>";
-            // A single press can advance only the line already on screen.
+            caption.text = line;
+            caption.maxVisibleCharacters = 0;
+            float elapsed = 0;
+            while (caption.maxVisibleCharacters < line.Length)
+            {
+                yield return null;
+                if (AdvancePressed()) break;
+                elapsed += Time.unscaledDeltaTime;
+                caption.maxVisibleCharacters = Mathf.FloorToInt(elapsed / .03f);
+            }
+            caption.maxVisibleCharacters = int.MaxValue;
+            // Completing the typewriter and advancing the line take separate presses.
             do { yield return null; }
-            while (Keyboard.current?.spaceKey.wasPressedThisFrame != true
-                && Pointer.current?.press.wasPressedThisFrame != true);
+            while (!AdvancePressed());
         }
     }
+
+    private static bool AdvancePressed() =>
+        Keyboard.current?.spaceKey.wasPressedThisFrame == true || Pointer.current?.press.wasPressedThisFrame == true;
 }

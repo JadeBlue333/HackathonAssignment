@@ -9,6 +9,7 @@ public class FuelHintTrigger : MonoBehaviour
 
     [SerializeField]
     private int fuelThreshold = 35;
+    private bool firstWarningPendingRecovery;
 
 
     // =========================================================
@@ -44,6 +45,12 @@ public class FuelHintTrigger : MonoBehaviour
         if (PlayerStatus.Instance.fuelLowHintShown)
             return;
 
+        if (!PlayerStatus.Instance.fuelWarningAcknowledged && PlayerStatus.Instance.fuel <= fuelThreshold)
+            firstWarningPendingRecovery = true;
+        if (PlayerStatus.Instance.fuel > fuelThreshold)
+            firstWarningPendingRecovery = false;
+        if (firstWarningPendingRecovery || FirstStatWarning.BlocksInput)
+            return;
 
         if (PlayerStatus.Instance.fuel <= fuelThreshold)
         {

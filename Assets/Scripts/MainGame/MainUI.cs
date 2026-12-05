@@ -292,6 +292,16 @@ public class MainUI : MonoBehaviour
         if (dayEnding)
             return;
 
+        if (FirstStatWarning.BlocksInput)
+            return;
+        if (FirstStatWarning.Needed(player) && !IsTimePausedByUI()
+            && (PopupManager.Instance == null || !PopupManager.Instance.HasOpenPopup()))
+        {
+            UpdateUI();
+            FirstStatWarning.Show(player);
+            return;
+        }
+
 
         // =====================================================
         // 입력 처리

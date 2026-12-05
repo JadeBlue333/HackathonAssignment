@@ -51,6 +51,8 @@ public class ChatController : MonoBehaviour
 
     private void Update()
     {
+        if (FirstStatWarning.BlocksInput)
+            return;
         if (Keyboard.current == null)
             return;
 

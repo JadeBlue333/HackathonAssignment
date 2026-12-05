@@ -62,6 +62,11 @@ public class LowTrustHintTrigger : MonoBehaviour
             PlayerStatus.Instance.trust +
             PlayerStatus.Instance.trustChange;
 
+        if (!PlayerStatus.Instance.trustWarningAcknowledged && currentTrust <= trustThreshold)
+            canShowHint = false;
+        if (FirstStatWarning.BlocksInput)
+            return;
+
 
         // -----------------------------------------------------
         // 40 이상으로 회복되면 다시 표시 가능

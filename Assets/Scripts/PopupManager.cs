@@ -353,6 +353,8 @@ public class PopupManager : MonoBehaviour
 
     public bool HasOpenPopup()
     {
+        if (FirstStatWarning.BlocksInput)
+            return true;
         foreach (
             GameObject popup in popups
         )
