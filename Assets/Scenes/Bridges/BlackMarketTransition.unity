@@ -677,6 +677,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlackMarketTransition
   goToThisScene: {fileID: 1746596813}
+  greetingPrefab: {fileID: 1588626962485084878, guid: fae34d1e325d44b449b04097d1011667, type: 3}
   animator: {fileID: 919573245}
   animationStateName: Base Layer.blackMarketStart
   audioSource: {fileID: 1140698141}

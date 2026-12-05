@@ -1,11 +1,14 @@
 using UnityEngine;
 using System.Collections;
 using UnityEngine.SceneManagement;
+using TMPro;
+using UnityEngine.InputSystem;
 
 public class BlackMarketTransition : MonoBehaviour
 {
     [Header("To Black Market")]
     [SerializeField] private GoToThisScene goToThisScene;
+    [SerializeField] private GameObject greetingPrefab;
 
     [Header("Animation")]
     [SerializeField] private Animator animator;
@@ -27,22 +30,22 @@ public class BlackMarketTransition : MonoBehaviour
 
     private IEnumerator DoorSequence()
     {
-        // 1. �� ���� ��� �ִϸ��̼� ���
+        // 1. 씬 시작 즉시 애니메이션 재생
         if (animator != null)
         {
             animator.Play(animationStateName);
         }
 
-        // 2. ��ũ �Ҹ����� ���
+        // 2. 노크 소리까지 대기
         yield return new WaitForSeconds(knockDelay);
 
-        // 3. ��ũ �Ҹ� ���
+        // 3. 노크 소리 재생
         if (audioSource != null && knockSound != null)
         {
             audioSource.PlayOneShot(knockSound);
         }
 
-        // 4. �ִϸ��̼��� ���� �ð� ���
+        // 4. 애니메이션의 남은 시간 대기
         float remainingTime = animationTime - knockDelay;
 
         if (remainingTime > 0f)
@@ -50,31 +53,63 @@ public class BlackMarketTransition : MonoBehaviour
             yield return new WaitForSeconds(remainingTime);
         }
 
-        // 5. �� ������ �Ҹ�
+        // 5. 문 열리는 소리
         if (audioSource != null && doorOpenSound != null)
         {
             audioSource.PlayOneShot(doorOpenSound);
         }
 
-        // 6. ���� �� �̵�
+        // 6. 다음 씬 이동
         if (goToThisScene != null)
         {
             if (SceneManager.GetActiveScene().name == "BlackMarketTransition")
             {
-                if (LanguageManager.Instance.isEnglish)
-                {
-                    goToThisScene.sceneName = "BlackMarket_EN";
-                }
-                else
-                {
-                    goToThisScene.sceneName = "BlackMarket";
-                }
+                bool english = LanguageManager.Instance != null && LanguageManager.Instance.isEnglish;
+                if (greetingPrefab != null)
+                    yield return GreetPlayer(english);
+                goToThisScene.sceneName = english ? "BlackMarket_EN" : "BlackMarket";
             }
-                goToThisScene.nextSceneButton();
+            goToThisScene.nextSceneButton();
         }
         else
         {
-            Debug.LogWarning("GoToThisScene�� ������� �ʾҽ��ϴ�.");
+            Debug.LogWarning("GoToThisScene이 연결되지 않았습니다.");
+        }
+    }
+
+    private IEnumerator GreetPlayer(bool english)
+    {
+        var panel = Instantiate(greetingPrefab);
+        var caption = panel.GetComponentInChildren<TMP_Text>();
+        // Settlement has already advanced the date when the merchant knocks.
+        int day = PlayerStatus.Instance != null ? PlayerStatus.Instance.currentDay : 6;
+        if (day == 6)
+        {
+            yield return Say(english
+                ? "Keep your voice down. Is that inspection mic off?\nMy stock doesn't come with company serial numbers."
+                : "쉿. 검수대 마이크는 껐나?\n내 물건엔 회사 일련번호가 안 붙거든.");
+            yield return Say(english
+                ? "Human parts. Go on, take a look.\nShort on Creta? I'll flip you for it."
+                : "인간 부품이야. 어디, 한번 볼 텐가?\n크레타가 모자라면 동전 한 판 해도 좋고.");
+        }
+        else if (day == 3)
+            yield return Say(english ? "You left the door ajar for me.\nSee anything you liked last time?"
+                : "이번엔 문을 열어 뒀군.\n지난번에 눈여겨본 물건이라도 있나?");
+        else
+            yield return Say(english ? "Last delivery. I won't be back tomorrow.\nTake a good look before I pack up."
+                : "오늘이 마지막 배달이야. 내일은 안 와.\n짐 싸기 전에 천천히 봐.");
+        panel.SetActive(false);
+        Destroy(panel);
+
+        IEnumerator Say(string line)
+        {
+            string speaker = english ? "BLACK MARKET DEALER" : "암상인";
+            string prompt = english ? "[SPACE] or click to continue" : "[SPACE] 또는 클릭으로 계속";
+            caption.text = $"<color=#FF9C56><size=72%>{speaker}</size></color>\n{line}\n<color=#78D9E2><size=63%>{prompt}</size></color>";
+            // A single press can advance only the line already on screen.
+            do { yield return null; }
+            while (Keyboard.current?.spaceKey.wasPressedThisFrame != true
+                && Pointer.current?.press.wasPressedThisFrame != true);
         }
     }
 }

@@ -2750,7 +2750,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 65 C
+  m_text: 500 C
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bd335c2ad9232934b84cde3e8a9b6207, type: 2}
   m_sharedMaterial: {fileID: 1949642620578753918, guid: bd335c2ad9232934b84cde3e8a9b6207, type: 2}
@@ -11303,15 +11303,15 @@ MonoBehaviour:
     canPurchaseNotice: {fileID: 6781980919562273965}
     cannotPurchaseNotice: {fileID: 4623608235771350596}
   - button: {fileID: 4734792452289461250}
-    price: 85
+    price: 300
     canPurchaseNotice: {fileID: 4828458404724761492}
     cannotPurchaseNotice: {fileID: 9191529864320106837}
   - button: {fileID: 4417269477810411736}
-    price: 95
+    price: 100
     canPurchaseNotice: {fileID: 8866785587008981937}
     cannotPurchaseNotice: {fileID: 2197011668897719176}
   - button: {fileID: 5818595827290064577}
-    price: 65
+    price: 500
     canPurchaseNotice: {fileID: 207642647037145559}
     cannotPurchaseNotice: {fileID: 7262063118842720807}
   humanBodySoldOut: {fileID: 7624307205413011544}
@@ -11545,7 +11545,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 85 C
+  m_text: 300 C
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bd335c2ad9232934b84cde3e8a9b6207, type: 2}
   m_sharedMaterial: {fileID: 1949642620578753918, guid: bd335c2ad9232934b84cde3e8a9b6207, type: 2}
@@ -20675,7 +20675,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 95 C
+  m_text: 100 C
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bd335c2ad9232934b84cde3e8a9b6207, type: 2}
   m_sharedMaterial: {fileID: 1949642620578753918, guid: bd335c2ad9232934b84cde3e8a9b6207, type: 2}
