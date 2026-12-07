@@ -873,8 +873,12 @@ public class InspectionGameManager9 : MonoBehaviour
 
         if (Practicing && answer != currentAnswer)
         {
-            PracticeHint("모터를 뒤집어 다시 보세요. 앞뒤 색이 다르면 불량 1개예요.\n" + InspectionControls.GradeKr,
-                "Flip the motor and compare again. Mismatched colors count as one defect.\n" + InspectionControls.GradeEn);
+            if (currentAnswer == InspectionResult.A)
+                PracticeHint("앞뒤 색이 같아요. 이 모터는 불량 0개이므로 A예요.\n" + InspectionControls.GradeKr,
+                    "Both sides match. This motor has 0 defects, so grade it A.\n" + InspectionControls.GradeEn);
+            else
+                PracticeHint("앞뒤 색이 달라요. 이 모터는 불량 1개이므로 B예요.\n" + InspectionControls.GradeKr,
+                    "The colors differ. This motor has 1 defect, so grade it B.\n" + InspectionControls.GradeEn);
             return;
         }
 

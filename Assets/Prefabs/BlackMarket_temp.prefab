@@ -11289,6 +11289,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShopPurchaseController
   playerStat: {fileID: 8761178347381569216}
   playerStat2: {fileID: 8576874915532499238}
+  bodyPriceText: {fileID: 755639506217080210}
+  bodyDetailText: {fileID: 3215934634790139402}
   moneyItems:
   - button: {fileID: 210758996062742397}
     price: 0

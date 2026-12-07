@@ -103,8 +103,12 @@ public class ShopPurchaseController : MonoBehaviour
     // Start
     // =========================================================
 
+    [SerializeField] private TMP_Text bodyPriceText;
+    [SerializeField] private TMP_Text bodyDetailText;
+
     private void Start()
     {
+        ApplyBodyOffer();
         SetupButtons();
         SetupHoverEvents();
         HideAllNotices();
@@ -221,6 +225,23 @@ public class ShopPurchaseController : MonoBehaviour
     // =========================================================
     // 버튼 자동 연결
     // =========================================================
+
+    private void ApplyBodyOffer()
+    {
+        var player = PlayerStatus.Instance;
+        if (player == null || player.MarketBodyDiscount == 0 || player.humanBody)
+            return;
+
+        // The body card, hover check and checkout share this visit's price.
+        var body = moneyItems[3];
+        int listPrice = body.price;
+        body.price -= player.MarketBodyDiscount;
+        bodyPriceText.text = $"{body.price} C";
+        string grade = player.GetTrustGrade();
+        bodyDetailText.text = SceneManager.GetActiveScene().name == "BlackMarket_EN"
+            ? $"Trust {grade} offer\n{listPrice} C → {body.price} C"
+            : $"신뢰 {grade} 특별가\n{listPrice} C → {body.price} C";
+    }
 
     private void SetupButtons()
     {

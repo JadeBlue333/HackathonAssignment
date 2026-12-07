@@ -102,6 +102,11 @@ public class BlackMarketTransition : MonoBehaviour
         else
             yield return Say(english ? "Last delivery. I won't be back tomorrow.\nTake a good look before I pack up."
                 : "오늘이 마지막 배달이야. 내일은 안 와.\n짐 싸기 전에 천천히 봐.");
+        var player = PlayerStatus.Instance;
+        if (player != null && player.MarketBodyDiscount > 0 && !player.humanBody)
+            yield return Say(english
+                ? "Fallen out of favor at work? I can cut you a deal on the body.\nThat discount is between us."
+                : "요즘 회사 눈 밖에 났다며. 몸값은 좀 빼주지.\n할인 얘기는 우리끼리만 하자고.");
         panel.SetActive(false);
         Destroy(panel);
 

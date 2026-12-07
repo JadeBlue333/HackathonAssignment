@@ -144,9 +144,14 @@ public class PlayerStatus : MonoBehaviour
         };
     }
 
-    public int InspectionMistakePenalty => humanHead ? -2 : BalanceFor(Difficulty).mistakePenalty;
+    public int InspectionMistakePenalty => humanHeart ? -2 : BalanceFor(Difficulty).mistakePenalty;
 
     private static GameDifficulty nextDifficulty;
+
+    // Settlement advances the day before the merchant arrives.
+    public int MarketBodyDiscount => currentDay == 3 || currentDay == 0
+        ? (trust >= TrustGradeA ? 0 : trust >= TrustGradeB ? 15 : 30)
+        : 0;
 
     public static void PrepareNewGame(GameDifficulty difficulty)
     {
@@ -720,6 +725,8 @@ public class PlayerStatus : MonoBehaviour
 
 
         humanHead = true;
+        // The market opens after the next shift has already been initialized.
+        comboNumber = Mathf.Max(comboNumber, 3);
 
 
         Debug.Log(
@@ -756,8 +763,6 @@ public class PlayerStatus : MonoBehaviour
 
 
         humanHeart = true;
-        // The market opens after the next shift has already been initialized.
-        comboNumber = Mathf.Max(comboNumber, 3);
 
 
         Debug.Log(
@@ -968,12 +973,12 @@ public class PlayerStatus : MonoBehaviour
 
 
         // =====================================================
-        // 인간 심장 효과
+        // 인간 머리 효과
         //
         // 보유 시 하루 시작 콤보 3
         // =====================================================
 
-        if (humanHeart)
+        if (humanHead)
         {
             comboNumber = 3;
         }

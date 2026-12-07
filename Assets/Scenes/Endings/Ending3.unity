@@ -9131,7 +9131,6 @@ GameObject:
   m_Component:
   - component: {fileID: 636624640}
   - component: {fileID: 636624643}
-  - component: {fileID: 636624642}
   - component: {fileID: 636624641}
   m_Layer: 0
   m_Name: Spot Light
@@ -9184,18 +9183,6 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
---- !u!114 &636624642
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 636624639}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7a68c43fe1f2a47cfa234b5eeaa98012, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!108 &636624643
 Light:
   m_ObjectHideFlags: 0
@@ -19278,7 +19265,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1322517724}
   - component: {fileID: 1322517727}
-  - component: {fileID: 1322517726}
   - component: {fileID: 1322517725}
   m_Layer: 0
   m_Name: Spot Light (1)
@@ -19331,18 +19317,6 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
---- !u!114 &1322517726
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1322517723}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7a68c43fe1f2a47cfa234b5eeaa98012, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!108 &1322517727
 Light:
   m_ObjectHideFlags: 0
@@ -19754,7 +19728,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1375216136}
   - component: {fileID: 1375216139}
-  - component: {fileID: 1375216138}
   - component: {fileID: 1375216137}
   m_Layer: 0
   m_Name: Spot Light (2)
@@ -19807,18 +19780,6 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
---- !u!114 &1375216138
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1375216135}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7a68c43fe1f2a47cfa234b5eeaa98012, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!108 &1375216139
 Light:
   m_ObjectHideFlags: 0
@@ -21063,7 +21024,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1489661876}
   - component: {fileID: 1489661879}
-  - component: {fileID: 1489661878}
   - component: {fileID: 1489661877}
   m_Layer: 0
   m_Name: Area Light
@@ -21116,18 +21076,6 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
---- !u!114 &1489661878
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1489661875}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7a68c43fe1f2a47cfa234b5eeaa98012, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!108 &1489661879
 Light:
   m_ObjectHideFlags: 0
@@ -22170,7 +22118,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1545462681}
   - component: {fileID: 1545462684}
-  - component: {fileID: 1545462683}
   - component: {fileID: 1545462682}
   m_Layer: 0
   m_Name: Directional Light
@@ -22223,18 +22170,6 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
---- !u!114 &1545462683
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1545462680}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7a68c43fe1f2a47cfa234b5eeaa98012, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!108 &1545462684
 Light:
   m_ObjectHideFlags: 0
