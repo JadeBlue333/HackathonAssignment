@@ -385,11 +385,7 @@ public class InspectionGameManager7 : MonoBehaviour
 
         if (boxMatchManager.CurrentBoxDamaged)
         {
-            AddCurrentWrongReason(
-                isEnglish
-                    ? "The box is damaged."
-                    : "박스가 손상되어 있습니다."
-            );
+            AddCurrentWrongReason(DailyInspectionMistakes.BoxStainReason(isEnglish));
             currentCriteria.Add(InspectionCriterion.BoxDamage);
         }
 

@@ -9,6 +9,9 @@ public class ReportAnimation : MonoBehaviour
     [Header("순서대로 넣어줄 정산 항목 다 넣기")]
     [SerializeField] private List<GameObject> reportItems = new();
 
+    [SerializeField] private GameObject fuelPurchaseRow;
+    [SerializeField] private ReportUI reportUI;
+
     [Header("Notice")]
     [SerializeField] private GameObject notice;
     [SerializeField] private int blinkCount = 4;
@@ -35,6 +38,12 @@ public class ReportAnimation : MonoBehaviour
 
     private void Start()
     {
+        if (PlayerStatus.Instance.currentDay == 0 && fuelPurchaseRow != null)
+        {
+            fuelPurchaseRow.SetActive(false);
+            reportItems.Remove(fuelPurchaseRow);
+        }
+
         // 처음에는 모든 정산 항목 숨기기
         foreach (GameObject item in reportItems)
         {
@@ -102,9 +111,7 @@ public class ReportAnimation : MonoBehaviour
         }
 
         yield return new WaitForSeconds(0.2f);
-
-        if (nextButton != null)
-            nextButton.SetActive(true);
+        ShowControls();
 
         isShowingReport = false;
     }
@@ -138,7 +145,13 @@ public class ReportAnimation : MonoBehaviour
         // 스킵할 때 SFX 딱 한 번
         PlayReportSfx();
 
-        // Next Button 표시
+        ShowControls();
+    }
+
+    private void ShowControls()
+    {
+        if (reportUI != null)
+            reportUI.ShowReportGuide();
         if (nextButton != null)
             nextButton.SetActive(true);
     }

@@ -59,11 +59,18 @@ public sealed class DailyInspectionMistakes
             Array.Copy(saved, counts, Math.Min(saved.Length, counts.Length));
     }
 
+    public static string BoxStainReason(bool english)
+    {
+        return english
+            ? "A stain on the outside means the box must be opened, even if the seal is intact."
+            : "봉인이 온전해도 상자 겉면에 얼룩이 있으면 개봉해야 합니다.";
+    }
+
     public static string GetLabel(InspectionCriterion criterion, bool english)
     {
         switch (criterion)
         {
-            case InspectionCriterion.BoxDamage: return english ? "Box damage" : "상자 손상";
+            case InspectionCriterion.BoxDamage: return english ? "Box exterior stain" : "상자 겉면 얼룩";
             case InspectionCriterion.TapeSeal: return english ? "Tape seal" : "테이프 개봉 흔적";
             case InspectionCriterion.SealedBox: return english ? "Sealed package" : "미개봉 상자 판정";
             case InspectionCriterion.MissingFront: return english ? "Missing front propeller" : "앞 프로펠러 누락";
