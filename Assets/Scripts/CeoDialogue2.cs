@@ -164,7 +164,18 @@ public class CeoDialogue2 : MonoBehaviour
 
         // 게임 오버 패널 활성화
         if (gameOverPanel != null)
+        {
             gameOverPanel.SetActive(true);
+            var buttons = gameOverPanel.GetComponentsInChildren<Button>(true);
+            foreach (var button in buttons)
+                button.onClick.AddListener(LockSelection);
+
+            void LockSelection()
+            {
+                foreach (var button in buttons)
+                    button.interactable = false;
+            }
+        }
 
         // 검정 이미지 페이드인 시작
         if (blackImage != null)

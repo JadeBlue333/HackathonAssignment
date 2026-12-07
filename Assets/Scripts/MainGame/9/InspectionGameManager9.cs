@@ -663,8 +663,8 @@ public class InspectionGameManager9 : MonoBehaviour
                     break;
                 default:
                     currentAnswer = boxMatchManager.CreatePracticeBox("tape_close_1", damagedBox: true);
-                    PracticeHint("구겨진 모서리를 보세요. 구김이나 얼룩이 있으면 봉인이 온전해도 개봉해요.\n" + InspectionControls.OpenedKr,
-                        "Look at the crushed corner. Dents or stains mean open the box, even with an intact seal.\n" + InspectionControls.OpenedEn);
+                    PracticeHint("상자를 돌려 겉면의 얼룩을 찾아보세요. 봉인이 온전해도 얼룩이 있으면 개봉해요.\n" + InspectionControls.OpenedKr,
+                        "Rotate the box to find the stain. A stained box must be opened even if the seal is intact.\n" + InspectionControls.OpenedEn);
                     break;
             }
         }
@@ -734,8 +734,8 @@ public class InspectionGameManager9 : MonoBehaviour
                 PracticeHint("테이프가 겹친 곳을 보세요. 파란 봉인 아래로 검은 띠가 들어가요.\n" + InspectionControls.OpenedKr,
                     "Look at the overlap. The black strip goes under the blue seal.\n" + InspectionControls.OpenedEn);
             else
-                PracticeHint("박스를 돌려 모서리를 보세요. 한쪽이 안으로 눌려 있어요. 열어서 내부도 검수하세요.\n" + InspectionControls.OpenedKr,
-                    "Turn the box and find the dented corner. Open it to inspect the contents.\n" + InspectionControls.OpenedEn);
+                PracticeHint("상자 겉면에 얼룩이 있어요. 열어서 내용물을 확인하세요.\n" + InspectionControls.OpenedKr,
+                    "There is a stain on the box. Open it to inspect the contents.\n" + InspectionControls.OpenedEn);
             return;
         }
 

@@ -30,51 +30,57 @@ public class BlackMarketTransition : MonoBehaviour
 
     private IEnumerator DoorSequence()
     {
-        // 1. 씬 시작 즉시 애니메이션 재생
         if (animator != null)
-        {
             animator.Play(animationStateName);
-        }
 
-        // 2. 노크 소리까지 대기
         yield return new WaitForSeconds(knockDelay);
-
-        // 3. 노크 소리 재생
         if (audioSource != null && knockSound != null)
-        {
             audioSource.PlayOneShot(knockSound);
-        }
 
-        // 4. 애니메이션의 남은 시간 대기
-        float remainingTime = animationTime - knockDelay;
-
-        if (remainingTime > 0f)
+        bool isMarket = SceneManager.GetActiveScene().name == "BlackMarketTransition";
+        if (isMarket)
         {
-            yield return new WaitForSeconds(remainingTime);
-        }
-
-        // 5. 문 열리는 소리
-        if (audioSource != null && doorOpenSound != null)
-        {
-            audioSource.PlayOneShot(doorOpenSound);
-        }
-
-        // 6. 다음 씬 이동
-        if (goToThisScene != null)
-        {
-            if (SceneManager.GetActiveScene().name == "BlackMarketTransition")
+            // At 2.8s the camera has turned toward the door, before the close-up.
+            const float facingDoorTime = 2.8f;
+            float greetingTime = Time.realtimeSinceStartup + (knockSound != null ? knockSound.length : 0f) + 0.2f;
+            float approachSpeed = animator != null ? animator.speed : 1f;
+            if (animator != null)
             {
-                bool english = LanguageManager.Instance != null && LanguageManager.Instance.isEnglish;
-                if (greetingPrefab != null)
-                    yield return GreetPlayer(english);
-                goToThisScene.sceneName = english ? "BlackMarket_EN" : "BlackMarket";
+                if (facingDoorTime > knockDelay)
+                    yield return new WaitForSeconds(facingDoorTime - knockDelay);
+                animator.speed = 0f;
             }
-            goToThisScene.nextSceneButton();
+            float remainingKnock = greetingTime - Time.realtimeSinceStartup;
+            if (remainingKnock > 0f)
+                yield return new WaitForSecondsRealtime(remainingKnock);
+
+            bool english = LanguageManager.Instance != null && LanguageManager.Instance.isEnglish;
+            if (greetingPrefab != null)
+                yield return GreetPlayer(english);
+            if (goToThisScene != null)
+                goToThisScene.sceneName = english ? "BlackMarket_EN" : "BlackMarket";
+
+            yield return new WaitForSecondsRealtime(0.2f);
+            if (animator != null)
+            {
+                animator.speed = approachSpeed;
+                // Finish the original camera approach before the door sound and fade.
+                if (animationTime > facingDoorTime)
+                    yield return new WaitForSeconds(animationTime - facingDoorTime);
+            }
         }
-        else
+        else if (animationTime > knockDelay)
         {
-            Debug.LogWarning("GoToThisScene이 연결되지 않았습니다.");
+            yield return new WaitForSeconds(animationTime - knockDelay);
         }
+
+        if (audioSource != null && doorOpenSound != null)
+            audioSource.PlayOneShot(doorOpenSound);
+
+        if (goToThisScene != null)
+            goToThisScene.nextSceneButton();
+        else
+            Debug.LogWarning("GoToThisScene이 연결되지 않았습니다.");
     }
 
     private IEnumerator GreetPlayer(bool english)
@@ -97,8 +103,8 @@ public class BlackMarketTransition : MonoBehaviour
                 : "인간 부품이야. 어디, 한번 볼 텐가?\n크레타가 모자라면 동전 한 판 해도 좋고.");
         }
         else if (day == 3)
-            yield return Say(english ? "You left the door ajar for me.\nSee anything you liked last time?"
-                : "이번엔 문을 열어 뒀군.\n지난번에 눈여겨본 물건이라도 있나?");
+            yield return Say(english ? "It's me again.\nSee anything you liked last time?"
+                : "나야. 또 왔어.\n지난번에 눈여겨본 물건이라도 있나?");
         else
             yield return Say(english ? "Last delivery. I won't be back tomorrow.\nTake a good look before I pack up."
                 : "오늘이 마지막 배달이야. 내일은 안 와.\n짐 싸기 전에 천천히 봐.");

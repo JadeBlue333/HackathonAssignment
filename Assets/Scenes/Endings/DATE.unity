@@ -4266,7 +4266,7 @@ MonoBehaviour:
   dialogueText: {fileID: 2035307515}
   lines:
   - By tomorrow morning, I'll be human.
-  - ...I'll have a heart, too.
+  - ...Just thinking about it makes my heart race.
   - It feels absolutely insane.
   - The reason I wanted to become human so badly was...
   choicePanel: {fileID: 1956371460}
@@ -4600,7 +4600,7 @@ MonoBehaviour:
   lines:
   - "\uC774\uC81C \uC624\uB298 \uBC24\uC774 \uC9C0\uB098\uBA74 \uB098\uB294 \uC778\uAC04\uC774
     \uB418\uACA0\uC9C0."
-  - "... \uB098\uC5D0\uAC8C\uB3C4 \uC2EC\uC7A5\uC774 \uC0DD\uAE30\uB294 \uAC70\uC57C."
+  - "... \uADF8 \uC0DD\uAC01\uB9CC \uD574\uB3C4 \uC2EC\uC7A5\uC774 \uBE68\uB9AC \uB6F0\uC5B4."
   - "\uC815\uB9D0 \uBBF8\uCE5C \uC9D3 \uAC19\uC544."
   - "\uB0B4\uAC00 \uC774\uD1A0\uB85D \uC778\uAC04\uC774 \uB418\uACE0 \uC2F6\uC5B4\uD588\uB358
     \uC774\uC720\uB294 ..."
